@@ -58,6 +58,7 @@ Full trigger list in the `description` field of `SKILL.md`.
 | `references/stock-evidence-framework.md` | Five-pillar single-stock read (tape and options, news and catalysts, fundamentals, retail sentiment, macro), with an evidence table that feeds the bull-conviction count |
 | `references/gamma-framework.md` | Dealer GEX + options chain + IV term + flow → multi-factor probability map |
 | `references/price-action-framework.md` | Orderbook microstructure mental model — buy/sell imbalance, vacuum zones, consensus shifts |
+| `references/spx-0dte-framework.md` | SPX 0DTE / 末日期权 — what a 245-day test supports and rejects, entry gate, exit clock, news-to-the-minute check, post-mortem order |
 | `references/ict-framework.md` | ICT / Smart Money Concepts — checkable definitions (liquidity sweep, FVG, order block, kill zone), evidence grades from a mechanical test, rules for using the levels with options |
 | `references/macro-framework.md` | Macro judgment pipeline — pricing before forecasting, marginal driver, micro-to-macro, second derivative, cross-asset confirmation, expression & sizing; 8 dashboard families + 8 output modes (morning note / EOD review / weekly / monthly …) |
 | `references/overnight-futures-framework.md` | Overnight index-futures attribution — session clock, three-complex divergence read, catalyst clock |

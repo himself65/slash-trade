@@ -20,7 +20,7 @@ Stories like "CC sellers will buy back to avoid taxes" or "put buyers won't sell
 - **Put buyer ≠ stock holder.** Directional speculators have no underlying to "not want to sell." Conflating hedger and speculator put flow is a logic error.
 - **Expiry-day moves**: look at dealer gamma sign first, 0DTE positioning second, ETF rebalance third. Retail position management is a footnote.
   - Net short gamma + price away from pin → dealers chase (amplifies move)
-  - Net long gamma → dealers fade (pins price near max OI strike)
+  - Net long gamma → dealers fade (pins price near max OI strike). On SPX same-day options this shows up as a narrower range, not as a pull to one strike ([`../spx-0dte-framework.md`](../spx-0dte-framework.md) §1)
 - **Tax argument is real but bounded**: only matters for short-term holdings, and the EV calc against assignment is closer than it looks (buyback realizes a call loss; assignment realizes the larger stock gain — buyback is deferral, not avoidance).
 - Reserve retail-psychology explanations for **low-liquidity small-caps** where retail flow actually dominates the book.
 

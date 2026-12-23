@@ -48,7 +48,7 @@ Every concept file carries a YAML frontmatter block. OKF v0.1 requires only `typ
 |---|---|---|
 | `Trading Pitfall` | analytical-bias rule | `pitfalls/NN-*.md` |
 | `Trade Case Study` | worked example of one setup: the read, the structures examined, how they turned out on public prices | `ticker/*.md` |
-| `Framework` | always-relevant decision framework | `strategies.md`, `gamma-framework.md`, `price-action-framework.md`, `ict-framework.md`, `overnight-futures-framework.md`, `parent-order-flow-framework.md`, `macro-framework.md` |
+| `Framework` | always-relevant decision framework | `strategies.md`, `gamma-framework.md`, `spx-0dte-framework.md`, `price-action-framework.md`, `ict-framework.md`, `overnight-futures-framework.md`, `parent-order-flow-framework.md`, `macro-framework.md` |
 | `Command Reference` | subcommand workflow | `commands/*.md` |
 | `Data Source` | provider access contract — availability gate, auth, endpoint map, field traps | `unusual-whales.md`, `data-access.md` |
 | `Convention` | working protocol the agent must follow — collection, storage, provenance, output format | `data-collection.md`, `strategy-card.md` |

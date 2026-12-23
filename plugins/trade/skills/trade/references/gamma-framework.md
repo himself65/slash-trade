@@ -114,7 +114,7 @@ Position structure:
 2. **Macro shocks** (Fed surprise, CPI surprise) — cross-asset flow displaces dealer book
 3. **Small-caps / low-liquidity** — public GEX data error too high to trust
 4. **Regime change days** — yesterday's OI doesn't reflect today's hedge book
-5. **0DTE-dominated names** (SPX, QQQ) — public GEX undercounts intraday gamma flow
+5. **0DTE-dominated names** (SPX, QQQ) — public GEX undercounts intraday gamma flow. On SPX same-day options, use it for the expected range and never to pick a pin strike: over 245 days the largest-gamma strike drew the close no better than a control strike ([`spx-0dte-framework.md`](spx-0dte-framework.md) §1)
 
 ---
 
