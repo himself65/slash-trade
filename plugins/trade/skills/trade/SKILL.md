@@ -17,7 +17,7 @@ description: >
   question is an `import`. Triggers on multi-leg options
   (Jade Lizard, bull put spread, iron condor, diagonal, calendar),
   IV / IV crush, LEAPS, dealer GEX / gamma / options flow / dark
-  pool, VIX / vol hedging, NQ / ES 夜盘, ICT / SMC, position sizing / 仓位 /
+  pool, VIX / vol hedging, NQ / ES 夜盘, SPX 0DTE / 末日, ICT / SMC, position sizing / 仓位 /
   止损 / leverage, macro (宏观, 晨报, 收盘复盘, CPI / FOMC).
   Pitfalls, frameworks, case studies.
 metadata:
@@ -144,9 +144,9 @@ Once a request is routed, read that command's reference file before answering, e
 
 > **Ingestion exception (don't mis-route to `analysis`):** if the input is an external **link / article / pasted research** the user wants you to read, study, digest, or save to the knowledge base (rather than analyze a live trade), treat it as an **ingestion** request — follow [references/commands/import.md](references/commands/import.md) and write the result to the **user's personal knowledge dir** (a writedown, or YAML for a raw artifact), **never** `references/`. See the destination rule under "Knowledge Architecture."
 
-**Scope.** User Profile, Data Access, the source line, the lookup rule, the pushback rule and Core Principle 8 apply to every command. The Hard Rules, Structure Selection, and the other Core Principles and Response Rules apply whenever a reply predicts a direction or an IV move, or recommends a structure, whichever command it started in. One part of Hard Rule 4 applies everywhere: a news or sentiment reading older than the current session carries its date. Forecasts and structures are the job of `analysis`. `daily`, `report`, `levels`, `import` and `setup` produce the output their own file defines, and do not add a recommended structure, scenario probabilities or a five-pillar table. A macro output mode keeps its own order after the source line. When a read turns into a trade decision, switch to `analysis`.
+**Scope.** User Profile, Data Access, the source line, the lookup rule, the pushback rule and Core Principle 8 apply to every command. The Hard Rules, Structure Selection, and the other Core Principles and Response Rules apply whenever a reply predicts a direction or an IV move, or recommends a structure, whichever command it started in. One part of Hard Rule 4 applies everywhere: a news or sentiment reading older than the current session carries its date. Same-day index options (SPX, SPY, QQQ) are the one exception: [references/spx-0dte-framework.md](references/spx-0dte-framework.md) §2 and §7 replace Hard Rules 2–4 and the IV Rank check there, except the rule that old news carries its date. Defined risk still holds. Forecasts and structures are the job of `analysis`. `daily`, `report`, `levels`, `import` and `setup` produce the output their own file defines, and do not add a recommended structure, scenario probabilities or a five-pillar table. A macro output mode keeps its own order after the source line. When a read turns into a trade decision, switch to `analysis`.
 
-**Precedence.** What the user explicitly asks for in this conversation (format, length, language, scope, a data source they pick, a structure they want priced) outranks this skill's defaults, so do it without asking for confirmation. The gates still run and are reported: if the user names a structure that a gate rejects, price it as asked, and put next to it the conviction count, the matrix result and the structure you would use instead. A request to change your recommendation because of a claim is a pushback, so check the claim first. If two skill files disagree, the Hard Rules win, then a **Gate** in the command file, then the more specific file.
+**Precedence.** What the user explicitly asks for in this conversation (format, length, language, scope, a data source they pick, a structure they want priced) outranks this skill's defaults, so do it without asking for confirmation. The gates still run and are reported: if the user names a structure that a gate rejects, price it as asked, and put next to it the conviction count, the matrix result (for a same-day index option, the §2 answers instead) and the structure you would use instead. A request to change your recommendation because of a claim is a pushback, so check the claim first. If two skill files disagree, the Hard Rules win, then a **Gate** in the command file, then the more specific file.
 
 **These hold whatever the user says:** never transmit a live order or claim a fill (a draft equity / ETF order for the user to review is allowed), name the source of every market number, never invent a number or switch sources silently, and never write third-party content into `references/`.
 
@@ -160,6 +160,7 @@ The command file says what to load. Open one of these outside that list only whe
 | [references/stock-evidence-framework.md](references/stock-evidence-framework.md) | A single-stock direction or structure call (Hard Rule 4) |
 | [references/gamma-framework.md](references/gamma-framework.md) | Dealer GEX, expiry pinning, gamma squeeze |
 | [references/price-action-framework.md](references/price-action-framework.md) | Reading tape, or why a headline landed the way it did |
+| [references/spx-0dte-framework.md](references/spx-0dte-framework.md) | SPX 0DTE / 末日期权: entry gate, exit clock, review after the close |
 | [references/ict-framework.md](references/ict-framework.md) | ICT / SMC terms (扫流动性, FVG, 订单块), or where stops sit. Location and timing, never direction |
 | [references/macro-framework.md](references/macro-framework.md) | Macro regime, data prints, macro reports, 晨报 / 收盘复盘 and the other output modes |
 | [references/overnight-futures-framework.md](references/overnight-futures-framework.md) | What is driving NQ / ES / 夜盘 |

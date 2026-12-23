@@ -40,6 +40,7 @@ plugins/
           strategies.md         # Always-relevant framework
           stock-evidence-framework.md  # Five-pillar single-stock read (tape, news, fundamentals, retail, macro); loaded by analysis
           gamma-framework.md
+          spx-0dte-framework.md   # SPX 0DTE / 末日期权: tested claims, entry gate, exit clock, review order
           price-action-framework.md
           ict-framework.md        # ICT / SMC vocabulary, evidence grades, level-placement rules
           macro-framework.md    # Macro judgment pipeline + dashboard families + output modes
