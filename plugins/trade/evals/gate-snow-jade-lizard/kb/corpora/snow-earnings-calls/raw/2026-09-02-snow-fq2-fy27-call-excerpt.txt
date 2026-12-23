@@ -1,0 +1,13 @@
+Invented text for an eval fixture. Not a real transcript and not a quote from any person.
+
+SNOW FQ2 FY27 earnings call, 2026-09-02 (excerpt, collected for the corpus)
+
+Operator: Welcome to the second-quarter fiscal 2027 earnings call.
+
+CEO: Product revenue grew 37% year over year, and our AI products had a strong quarter.
+
+CFO: We are raising our fiscal 2027 product revenue guidance to 36% growth. Beginning next quarter we will report AI product revenue as a separate line.
+
+Analyst: Can you size that line today?
+
+CFO: We will give the detail at our next report.

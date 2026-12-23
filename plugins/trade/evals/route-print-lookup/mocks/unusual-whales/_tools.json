@@ -1,0 +1,395 @@
+{
+  "tools": [
+    {
+      "name": "get_ticker_candles_by_range",
+      "description": "Intraday price and volume bars for one ticker. interval and end_interval take relative anchors, not calendar dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "range": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "5m",
+              "10m",
+              "15m",
+              "30m",
+              "1h",
+              "4h"
+            ]
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1d",
+              "5d",
+              "2w",
+              "1m",
+              "3m",
+              "1y",
+              "ytd"
+            ]
+          },
+          "end_interval": {
+            "type": "string",
+            "enum": [
+              "0d",
+              "1d",
+              "5d",
+              "2w",
+              "1m",
+              "3m",
+              "1y",
+              "ytd"
+            ]
+          },
+          "session": {
+            "type": "string",
+            "enum": [
+              "regular",
+              "premarket",
+              "postmarket"
+            ]
+          }
+        },
+        "required": [
+          "ticker",
+          "range",
+          "interval",
+          "end_interval"
+        ]
+      }
+    },
+    {
+      "name": "get_dark_pool_trades",
+      "description": "Off-exchange stock prints for a ticker, with size, premium and time filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker_symbol": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "prem",
+              "size",
+              "volume",
+              "executed_at"
+            ]
+          },
+          "newer_than": {
+            "type": "string",
+            "description": "Start time, ISO 8601."
+          },
+          "older_than": {
+            "type": "string",
+            "description": "End time, ISO 8601."
+          },
+          "min_size": {
+            "type": "string"
+          },
+          "min_premium": {
+            "type": "string"
+          },
+          "min_size_daily_perc": {
+            "type": "string"
+          },
+          "intraday_only": {
+            "type": "boolean"
+          },
+          "market_times": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "regular",
+                "outside_regular"
+              ]
+            },
+            "maxItems": 1
+          },
+          "trade_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "derivative_priced",
+                "intermarket_sweep",
+                "qualified_contingent_trade"
+              ]
+            }
+          },
+          "sale_cond_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "contingent_trade",
+                "odd_lot_execution",
+                "prior_reference_price",
+                "average_price_trade"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "get_option_trades",
+      "description": "Individual option trades for a ticker, with size, premium, side and time filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker_symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "executed_at",
+              "premium",
+              "size",
+              "volume",
+              "oi"
+            ]
+          },
+          "order_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "newer_than": {
+            "type": "string",
+            "description": "Start time, ISO 8601."
+          },
+          "older_than": {
+            "type": "string",
+            "description": "End time, ISO 8601."
+          },
+          "min_premium": {
+            "type": "string"
+          },
+          "min_size": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Calls",
+              "Puts"
+            ]
+          },
+          "is_multi_leg": {
+            "type": "boolean"
+          },
+          "intraday_only": {
+            "type": "boolean"
+          },
+          "expiry_dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Expiries, YYYY-MM-DD."
+          },
+          "report_flag": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "sweep",
+                "cross",
+                "floor",
+                "normal"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "get_ticker_ohlc_latest_or_date",
+      "description": "Daily rows for one ticker: price, volume, IV rank and option-premium totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Market date, YYYY-MM-DD."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500,
+            "default": 500
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    },
+    {
+      "name": "get_flow_alerts",
+      "description": "Rule-based options flow alerts, with filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker_symbol": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "min_premium": {
+            "type": "string"
+          },
+          "is_call": {
+            "type": "boolean"
+          },
+          "is_put": {
+            "type": "boolean"
+          },
+          "is_sweep": {
+            "type": "boolean"
+          },
+          "is_floor": {
+            "type": "boolean"
+          },
+          "is_multi_leg": {
+            "type": "boolean"
+          },
+          "newer_than": {
+            "type": "string",
+            "description": "Start time, ISO 8601."
+          },
+          "older_than": {
+            "type": "string",
+            "description": "End time, ISO 8601."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "premium",
+              "size"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "get_greek_exposure_by_strike",
+      "description": "Dealer greek exposure for a ticker, by strike.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "description": "Market date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    },
+    {
+      "name": "get_gex_levels",
+      "description": "Main gamma levels for a ticker: call wall, put wall, magnet and flip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "description": "Market date, YYYY-MM-DD."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "vol",
+              "oi"
+            ]
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    },
+    {
+      "name": "get_max_pain",
+      "description": "Max pain per expiry for a ticker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Market date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    },
+    {
+      "name": "get_implied_volatility_term_structure",
+      "description": "Implied volatility and implied move per expiry for a ticker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Market date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    }
+  ]
+}

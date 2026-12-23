@@ -1,0 +1,100 @@
+<style>
+.tc{--tc-ink:var(--text-primary,#0b0b0b);--tc-sub:var(--text-secondary,#52514e);--tc-mut:var(--text-muted,#898781);--tc-s1:var(--surface-1,#f4f3ef);--tc-okb:var(--bg-success,#e6f4e6);--tc-ok:var(--text-success,#1e7a1e);--tc-badb:var(--bg-danger,#fbeaea);--tc-bad:var(--text-danger,#b42828);--tc-r:var(--radius,8px);color:var(--tc-ink);padding:.5rem 0 0}
+@media (prefers-color-scheme:dark){.tc{--tc-ink:var(--text-primary,#f0efec);--tc-sub:var(--text-secondary,#c3c2b7);--tc-s1:var(--surface-1,#1f1f1d);--tc-okb:var(--bg-success,#173404);--tc-ok:var(--text-success,#97c459);--tc-badb:var(--bg-danger,#501313);--tc-bad:var(--text-danger,#f09595)}}
+.tc p{margin:0}.tc-m{background:var(--tc-s1);border-radius:var(--tc-r);padding:10px 12px}
+.tc-row{display:flex;align-items:center;gap:12px;margin:0 0 8px}.tc-row label{font-size:13px;color:var(--tc-sub);min-width:80px}
+.tc-row span{font-size:13px;font-weight:500;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.tc-c{font-size:12px;padding:6px 4px;text-align:center;font-variant-numeric:tabular-nums;border-radius:4px}
+.tc-chip{font-size:12px;padding:4px 10px;border-radius:var(--tc-r)}
+.tc .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script type="application/json" id="tc-data">
+{
+  "lang": "zh",
+  "ticker": "ANET",
+  "structure": "Jan-15-27 175/210 bull call spread",
+  "source": "UW chain + GEX · 11/4 close 178.48 · fees included",
+  "spot": 178.48,
+  "legs": [
+    {"type": "call", "strike": 175, "qty": 1, "dte": 71, "mark": 18.18, "iv": 0.5268},
+    {"type": "call", "strike": 210, "qty": -1, "dte": 71, "mark": 5.50, "iv": 0.4903}
+  ],
+  "fees": 1.35,
+  "levels": [
+    {"price": 169.9, "label": "失效", "kind": "stop"},
+    {"price": 210, "label": "call wall", "kind": "level"}
+  ],
+  "scenarios_pct": [-10, 0, 10, 20, 35],
+  "signals": [
+    {"kind": "entry", "text": "入场 守住 169.9"},
+    {"kind": "stop", "text": "失效 收盘 < 169.9"},
+    {"kind": "target", "text": "止盈 最大盈利 50%"}
+  ]
+}
+</script>
+<div class="tc">
+<h2 class="sr-only" id="tc-sr"></h2>
+<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span id="tc-tk" style="font-size:18px;font-weight:500"></span><span id="tc-st" style="font-size:15px;color:var(--tc-sub)"></span></div>
+<p id="tc-src" style="font-size:12px;color:var(--tc-mut);margin:2px 0 12px"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px">
+<div class="tc-m"><p id="tc-l1" style="font-size:12px;color:var(--tc-sub)"></p><p id="tc-v1" style="font-size:20px;font-weight:500"></p></div>
+<div class="tc-m"><p id="tc-l2" style="font-size:12px;color:var(--tc-sub)"></p><p id="tc-v2" style="font-size:20px;font-weight:500;color:var(--tc-ok)"></p></div>
+<div class="tc-m"><p id="tc-l3" style="font-size:12px;color:var(--tc-sub)"></p><p id="tc-v3" style="font-size:20px;font-weight:500;color:var(--tc-bad)"></p></div>
+<div class="tc-m"><p style="font-size:12px;color:var(--tc-sub)">BE</p><p id="tc-v4" style="font-size:20px;font-weight:500"></p></div>
+</div>
+<div style="position:relative;width:100%;height:260px"><canvas id="tc-ch" role="img" aria-label="Payoff chart"></canvas></div>
+<div style="display:flex;gap:16px;font-size:12px;color:var(--tc-sub);margin:6px 0 12px"><span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:2px;background:#2a78d6"></span><span id="tc-lg1"></span></span><span style="display:flex;align-items:center;gap:5px"><span style="width:14px;border-top:2px dashed #eb6834"></span><span id="tc-lg2"></span></span></div>
+<div class="tc-row"><label for="tc-d" id="tc-ld"></label><input type="range" id="tc-d" min="0" step="1" value="0" style="flex:1"><span id="tc-od"></span></div>
+<div class="tc-row"><label for="tc-v" id="tc-lv"></label><input type="range" id="tc-v" min="-25" max="15" step="1" value="0" style="flex:1"><span id="tc-ov"></span></div>
+<p style="font-size:13px;margin:4px 0 16px"><span id="tc-lpl" style="color:var(--tc-sub)"></span> <span id="tc-pl" style="font-size:18px;font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums"></span></p>
+<div id="tc-mx" style="display:grid;gap:4px;margin-bottom:16px"></div>
+<div id="tc-sg" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(()=>{
+const D=JSON.parse(document.getElementById('tc-data').textContent);
+const T={zh:{debit:'成本',credit:'收取',maxP:'最大盈利',maxL:'最大亏损',unl:'无上限',exp:'到期',near:'近月到期',now:'滑块状态',days:'距今天数',iv:'IV 变化',plAt:'现价 {s} 时 P/L',spot:'现价',px:'价格',sr:'{t} {s} 策略卡：成本、最大盈亏、BE、payoff 图、天数与 IV 滑块、到期价格情景和信号位。'},
+en:{debit:'Cost',credit:'Credit',maxP:'Max profit',maxL:'Max loss',unl:'Unlimited',exp:'At expiry',near:'At front expiry',now:'Slider state',days:'Days from now',iv:'IV shift',plAt:'P/L at spot {s}',spot:'Spot',px:'Price',sr:'{t} {s} strategy card: cost, max P/L, breakeven, payoff chart, days and IV sliders, expiry scenarios and signals.'}}[D.lang==='en'?'en':'zh'];
+const $=id=>document.getElementById(id),S0=+D.spot,fees=+(D.fees||0);
+function N(x){const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+function bs(type,S,K,Ty,v){if(type==='stock')return S;const iv=Math.max(v,.02);let c;if(Ty<=1e-6)c=Math.max(S-K,0);else{const s=iv*Math.sqrt(Ty),d1=(Math.log(S/K)+.5*iv*iv*Ty)/s;c=S*N(d1)-K*N(d1-s)}return type==='put'?c-S+K:c}
+const legs=D.legs.map(l=>Object.assign({},l,{dte:+(l.dte||0),qty:+l.qty,strike:+(l.strike||0),mark:+l.mark,iv:+(l.iv||.4)}));
+legs.forEach(l=>{if(l.type==='stock'||l.dte<=0)return;const f=v=>bs(l.type,S0,l.strike,l.dte/365,v)-l.mark;if(f(.01)<0&&f(5)>0){let a=.01,b=5;for(let i=0;i<60;i++){const m=(a+b)/2;f(m)>0?b=m:a=m}l.iv=(a+b)/2}});
+const opt=legs.filter(l=>l.type!=='stock'),DMIN=opt.length?Math.min(...opt.map(l=>l.dte)):0,multi=new Set(opt.map(l=>l.dte)).size>1;
+const COST=legs.reduce((a,l)=>a+l.qty*l.mark*100,0)+fees;
+function pl(S,d,dv){return legs.reduce((a,l)=>a+l.qty*bs(l.type,S,l.strike,Math.max(l.dte-d,0)/365,l.iv+dv)*100,0)-COST}
+function usd(v){const r=Math.round(v);return (r<0?'-':'+')+'$'+Math.abs(r).toLocaleString()}
+const g=[];for(let i=1;i<=3000;i++)g.push(S0*i/1000);
+const gv=g.map(s=>pl(s,DMIN,0)),slope=(gv[2999]-gv[2899])/(g[2999]-g[2899]);
+const be=[];for(let i=1;i<g.length;i++){if((gv[i-1]<0)!==(gv[i]<0)){const x=g[i-1]+(g[i]-g[i-1])*(-gv[i-1])/(gv[i]-gv[i-1]);if(x>S0*.2&&x<S0*2.5)be.push(x)}}
+const mx=Math.max(...gv),mn=Math.min(...gv);
+$('tc-sr').textContent=T.sr.replace('{t}',D.ticker).replace('{s}',D.structure);
+$('tc-tk').textContent=D.ticker;$('tc-st').textContent=D.structure;$('tc-src').textContent=D.source;
+$('tc-l1').textContent=COST>=0?T.debit:T.credit;$('tc-v1').textContent='$'+Math.abs(Math.round(COST)).toLocaleString();
+$('tc-l2').textContent=T.maxP;$('tc-v2').textContent=slope>1?T.unl:usd(mx);
+$('tc-l3').textContent=T.maxL;$('tc-v3').textContent=slope<-1?T.unl:usd(mn);
+$('tc-v4').textContent=be.length?be.slice(0,2).map(x=>x.toFixed(2)).join(' / '):'–';
+$('tc-lg1').textContent=multi?T.near:T.exp;$('tc-lg2').textContent=T.now;$('tc-ld').textContent=T.days;$('tc-lv').textContent=T.iv;
+$('tc-lpl').textContent=T.plAt.replace('{s}',S0.toFixed(2));$('tc-d').max=DMIN;
+const dark=document.documentElement.dataset.mode?document.documentElement.dataset.mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const GRID=dark?'#2c2c2a':'#e1e0d9',MUT='#898781',INK=dark?'#f0efec':'#0b0b0b',KC={stop:'#e34948',target:'#1baf7a',level:MUT};
+const LV=[{v:S0,l:T.spot,c:INK}].concat(be.slice(0,2).map(x=>({v:x,l:'BE',c:'#1baf7a'})),(D.levels||[]).map(o=>({v:+o.price,l:o.label,c:KC[o.kind]||MUT})));
+const pts=[S0].concat(opt.map(l=>l.strike),LV.map(o=>o.v)),X0=Math.floor(Math.min(S0*.8,Math.min(...pts)*.92)),X1=Math.ceil(Math.max(S0*1.25,Math.max(...pts)*1.08));
+const st=Math.max((X1-X0)/120,.05),xs=[];for(let s=X0;s<=X1+1e-9;s+=st)xs.push(+s.toFixed(2));
+LV.sort((a,b)=>a.v-b.v);
+const lv={id:'tclv',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{x}}=ch;ctx.save();ctx.font='11px sans-serif';ctx.textAlign='center';LV.forEach((o,i)=>{if(o.v<X0||o.v>X1)return;const px=x.getPixelForValue(o.v),y=a.top+10+(i%2)*14;ctx.strokeStyle=o.c;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(px,y+3);ctx.lineTo(px,a.bottom);ctx.stroke();ctx.fillStyle=o.c;ctx.fillText(o.l,px,y)});ctx.restore()}};
+$('tc-ch').setAttribute('aria-label',D.ticker+' '+D.structure+' payoff');
+const ch=new Chart($('tc-ch'),{type:'line',data:{datasets:[{data:xs.map(s=>({x:s,y:pl(s,DMIN,0)})),borderColor:'#2a78d6',borderWidth:2,pointRadius:0},{data:[],borderColor:'#eb6834',borderWidth:2,borderDash:[6,4],pointRadius:0,tension:.2}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>T.px+' '+i[0].parsed.x.toFixed(2),label:i=>(i.datasetIndex?T.now:(multi?T.near:T.exp))+' '+usd(i.parsed.y)}}},
+scales:{x:{type:'linear',min:X0,max:X1,grid:{display:false},ticks:{color:MUT,font:{size:11}}},y:{grid:{color:GRID},ticks:{color:MUT,font:{size:11},callback:v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString()}}}},plugins:[lv]});
+function render(){const d=+$('tc-d').value,dv=+$('tc-v').value/100;$('tc-od').textContent=d+'/'+DMIN;$('tc-ov').textContent=(dv>0?'+':'')+Math.round(dv*100);
+ch.data.datasets[1].data=xs.map(s=>({x:s,y:pl(s,d,dv)}));ch.update();const p=pl(S0,d,dv),o=$('tc-pl');o.textContent=usd(p);o.style.color=p>=0?'var(--tc-ok)':'var(--tc-bad)'}
+const net=(pl(S0*1.01,DMIN,0)-pl(S0*.99,DMIN,0)),sc=D.scenarios_pct||(net<0?[-35,-20,-10,0,10]:[-10,0,10,20,35]);
+$('tc-mx').style.gridTemplateColumns='repeat('+sc.length+',minmax(0,1fr))';
+$('tc-mx').innerHTML=sc.map(p=>{const v=pl(S0*(1+p/100),DMIN,0);return '<div class="tc-c" style="background:'+(v<0?'var(--tc-badb);color:var(--tc-bad)':'var(--tc-okb);color:var(--tc-ok)')+'"><div style="color:var(--tc-sub);margin-bottom:2px">'+(p===0?T.spot:(p>0?'+':'')+p+'%')+'</div>'+usd(v)+'</div>'}).join('');
+const SC={entry:'background:var(--tc-okb);color:var(--tc-ok)',stop:'background:var(--tc-badb);color:var(--tc-bad)'};
+$('tc-sg').innerHTML='';(D.signals||[]).forEach(s=>{const e=document.createElement('span');e.className='tc-chip';e.style.cssText=SC[s.kind]||'background:var(--tc-s1);color:var(--tc-sub)';e.textContent=s.text;$('tc-sg').appendChild(e)});
+['tc-d','tc-v'].forEach(id=>$(id).oninput=render);render();
+})();
+</script>
