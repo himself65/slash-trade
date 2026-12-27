@@ -5,7 +5,7 @@ description: Strike, size, and P/L VIX hedges off the relevant future (beta <1) 
 severity: HIGH
 appliesTo: volatility-hedge, tail-hedge, macro-short, directional-short, vix
 tags: [vix, vega, contango, term-structure, futures-beta, debit-spread, skew, tail-hedge]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## VIX options are priced off VIX futures, not spot — contango bleed, sub-1 beta, and the debit-spread skew bite

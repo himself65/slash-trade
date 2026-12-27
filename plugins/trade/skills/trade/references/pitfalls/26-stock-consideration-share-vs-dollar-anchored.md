@@ -5,7 +5,7 @@ description: A fixed reference price ("$X of stock valued at $P/share") = a fixe
 severity: HIGH
 appliesTo: merger-arbitrage, event-driven, sum-of-parts, spin-off, stock-consideration, valuation, holdco-stub
 tags: [merger-arbitrage, stock-consideration, share-anchored, dollar-anchored, sotp, nav, stock-split, primary-source-verification, event-driven, ownership-percent]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Stock-based deal consideration — verify share-anchored vs dollar-anchored (and the split basis) before pricing flow-through

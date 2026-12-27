@@ -3,7 +3,7 @@ type: Convention
 title: Durable corpus rule — collected data never lives in a temp directory
 description: Where crawled or scraped trading corpora go and how they must be laid out; path resolution, mandatory manifest and gap accounting, resumable fetchers, and the privacy line for paid or closed-community sources. Load before starting any collection that takes more than a few minutes.
 tags: [data-collection, corpus, provenance, durability, reproducibility, scraping]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Durable corpus rule

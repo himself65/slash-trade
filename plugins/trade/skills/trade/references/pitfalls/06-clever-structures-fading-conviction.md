@@ -5,7 +5,7 @@ description: Reaching for ratio spreads, butterflies, or diagonals often masks d
 severity: MEDIUM
 appliesTo: structuring
 tags: [psychology, simplicity, exit]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 ## "Finding clever structures" signals fading conviction

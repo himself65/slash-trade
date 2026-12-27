@@ -3,7 +3,7 @@ type: Convention
 title: Strategy Card — Interactive Widget for a Recommended Structure
 description: When and how to render the interactive strategy card (payoff chart, days and IV sliders, expiry scenarios, signals) beside a concrete structure recommendation; the data contract for strategy-card.html, the host fallbacks, and the rules that keep the card and the text in agreement.
 tags: [output, widget, payoff, visualization, structure]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Strategy Card

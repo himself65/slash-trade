@@ -5,7 +5,7 @@ description: IVR is a percentile, not a price. It selects the vega side but cann
 severity: HIGH
 appliesTo: premium-selling, short-put, credit-spread, structure-selection, vol-mispricing, high-iv, low-iv
 tags: [iv-rank, variance-risk-premium, realized-volatility, premium-selling, vega, forward-alignment]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 ## IV Rank ranks vol against its own history — only the variance risk premium says whether selling it has edge

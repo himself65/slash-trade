@@ -5,7 +5,7 @@ description: Consensus is a trailing indicator; price hitting the target usually
 severity: HIGH
 appliesTo: directional, earnings
 tags: [consensus, momentum, anchoring]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Don't treat "price at analyst consensus" as a bearish signal

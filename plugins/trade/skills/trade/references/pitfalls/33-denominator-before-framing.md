@@ -5,7 +5,7 @@ description: The ticker that started the inquiry is a convenience sample, not a 
 severity: HIGH
 appliesTo: research, kol-backtest, post-mortem, flow, fundamental
 tags: [scope-bias, anchoring, denominator, base-rate, sampling]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Compute the subject's share of the corpus before framing a conclusion around it

@@ -5,7 +5,7 @@ description: BSM prices log-normal paths, so "long-dated IV too cheap because st
 severity: HIGH
 appliesTo: leaps, iv-thesis, vol-mispricing
 tags: [bsm, drift, vol, term-structure]
-timestamp: 2026-05-09T03:02:13Z
+generated: { by: "project:slash-trade", at: "2026-05-09T03:02:13Z" }
 ---
 
 ## Don't conflate drift with vol; BSM already prices log-normal paths

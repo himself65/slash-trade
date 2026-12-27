@@ -5,7 +5,7 @@ description: Decompose your discount rate into time + hazard; high blow-up/termi
 severity: HIGH
 appliesTo: exit, take-profit, optimal-stopping, directional, leaps, distressed
 tags: [discounting, hazard-rate, optimal-stopping, take-profit, delisting, continuation-value, real-options]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Discounting is a hazard rate, not just time-value — your optimal exit threshold falls as blow-up/termination risk rises

@@ -5,7 +5,7 @@ description: For sub-30-day trades, lead with price action then sentiment then v
 severity: HIGH
 appliesTo: short-term, directional
 tags: [tape, valuation, ordering]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Tape > opinion > DCF for short-term trades

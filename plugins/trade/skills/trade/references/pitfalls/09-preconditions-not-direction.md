@@ -5,7 +5,7 @@ description: Fundamental preconditions can all be met yet the stock falls — se
 severity: HIGH
 appliesTo: earnings, fundamental
 tags: [sentiment, sector-mood, preconditions]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Preconditions met ≠ stock direction

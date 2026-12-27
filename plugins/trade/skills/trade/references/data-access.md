@@ -3,7 +3,7 @@ type: Data Source
 title: Market data access — TradingView MCP, TradingView reader, primary sources
 description: Tool-level detail for Data Access tiers 1 to 3 — what each source serves, which session it covers, how to start it, and the traps. Read before the first TradingView call or when one fails.
 tags: [data-source, tradingview, yahoo, futures, edgar, fred]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # Market data access: tiers 1 to 3

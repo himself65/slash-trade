@@ -3,7 +3,7 @@ type: Framework
 title: Gamma + Options Structure Framework
 description: Multi-factor confluence stack (dealer GEX, walls, IV term, flow, tape) that outputs price probability + levels to size/structure trades, not call direction.
 tags: [dealer-gamma, gex, options-structure, iv-term-structure, options-flow, confluence]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # Gamma + Options Structure Framework

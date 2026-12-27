@@ -3,7 +3,7 @@ type: Framework
 title: ICT / Smart Money Concepts Framework (liquidity, FVG, order blocks, kill zones)
 description: Operational definitions for the ICT (Inner Circle Trader) vocabulary, its translation into orderbook microstructure, an evidence grade per claim from a two-year 5-minute test on QQQ and SPY, fifteen years of daily ETF bars and nine years of daily bars on 113 large-cap stocks, and the rules for using ICT levels with options. ICT supplies location and timing. It does not supply direction.
 tags: [ict, smc, liquidity-sweep, fair-value-gap, order-block, kill-zone, market-structure, power-of-three, price-action, evidence-grading]
-timestamp: 2026-11-12T17:10:00Z
+generated: { by: "project:slash-trade", at: "2026-11-12T17:10:00Z" }
 ---
 
 # ICT / Smart Money Concepts Framework

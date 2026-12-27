@@ -3,7 +3,7 @@ type: Framework
 title: SPX 0DTE Framework — pick a structure, plan the exit, review the day
 description: "How to plan, manage and review same-day SPX options (0DTE / 末日期权): what a 245-day test supports and rejects, the pre-trade gate, structure choice by view, the exit clock, the minute-level news check, the post-mortem order, and the output card. The test found no mechanical edge in any fixed butterfly, exit rule or GEX strike."
 tags: [spx, spxw, 0dte, butterfly, expiry-day, intraday, gex, exit-rules, post-mortem]
-timestamp: 2026-12-23T22:30:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T22:30:00Z" }
 ---
 
 # SPX 0DTE Framework

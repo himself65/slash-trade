@@ -5,7 +5,7 @@ description: Before calling IV crush on high IVR, check catalyst clock and net o
 severity: HIGH
 appliesTo: iv-elevation, structure-selection, vega, flow-analysis
 tags: [iv-crush, flow-check, demand-iv, event-iv, catalyst-clock]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Elevated IV without a near-term event = demand-driven, not event-driven — check catalyst clock + flow first

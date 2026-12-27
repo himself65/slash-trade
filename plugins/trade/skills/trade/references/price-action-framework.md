@@ -3,7 +3,7 @@ type: Framework
 title: Price Action Microstructure Framework
 description: Orderbook-level mental model (flow imbalance, target divergence, vacuum zones, consensus shifts) to read tape and map microstructure signals to trade structures.
 tags: [price-action, microstructure, orderbook, vacuum-zones, consensus, tape-reading]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Price Action Microstructure Framework

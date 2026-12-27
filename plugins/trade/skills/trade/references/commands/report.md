@@ -3,7 +3,7 @@ type: Command Reference
 title: "/trade report [tickers | basket]"
 description: Today's capital-flow / 资金流向 read for one or more names — retail / 大单 / institutional proxied from options premium-flow (Unusual Whales direct when subscribed, a coarser TradingView proxy otherwise), mapped to a comparison table + cross-section synthesis. Read-only, not investment advice.
 tags: [command, report, capital-flow, money-flow, options-flow, funds-flow]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # /trade report &lt;tickers | basket&gt;

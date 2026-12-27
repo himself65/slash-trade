@@ -5,7 +5,7 @@ description: Before counting a beat, a guide raise or a "down 20%+, de-risked" s
 severity: HIGH
 appliesTo: earnings, directional, structure-selection, bull-conviction-count, base-rates, regime
 tags: [graded-metric, regime, financing-stress, free-cash-flow, beat-and-raise, base-rate-conditioning, de-risked, ai-capex, sector-read-through, exit-discipline]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## The market grades a print on the metric its current fear is about

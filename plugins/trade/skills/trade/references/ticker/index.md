@@ -1,11 +1,3 @@
----
-type: Index
-title: Ticker Case Studies — Index
-description: Lookup index of worked examples from public market data (INTC, Mag-7, APP, NOK, TSEM, CBRS, SNOW, MDB, VIX, SATS, 6981, MU, NQ, NBIS, BE); load full files by pattern.
-tags: [index, case-studies, post-mortems]
-timestamp: 2026-12-23T20:00:00Z
----
-
 # Ticker Case Studies
 
 One file per setup, written as a worked example: the read, the structures recommended or examined, how they turned out on public prices, and the lesson. "Result" describes the read or the structure. Designed for lazy loading — the index lists ticker, event, date, and key lesson; load the full file only when needed. This is the OKF navigable index for this directory; see [`../OKF.md`](../OKF.md) for the format, [`../index.md`](../index.md) for the bundle root.
@@ -88,7 +80,7 @@ One file per setup, written as a worked example: the read, the structures recomm
 Case studies are worked examples built from public data, with results modeled per contract.
 
 1. Copy [`_template.md`](_template.md) to `<ticker>-YYYY-MM.md`.
-2. Fill out the OKF frontmatter — `type: Trade Case Study`, `title`, `description`, `ticker`, `event`, `date`, `status`, `result`, `structures`, `tags` (YAML array), `timestamp` (ISO 8601). See [`../OKF.md`](../OKF.md) for the schema.
+2. Fill out the OKF frontmatter — `type: Trade Case Study`, `title`, `description`, `ticker`, `event`, `date`, `x-trade-status`, `result`, `structures`, `tags` (YAML array), `generated` (`by`, `at`). See [`../OKF.md`](../OKF.md) for the schema.
 3. Document the setup using the canonical skeleton (fixed H2 order, `---` between sections): Setup → Strategy Evolution (by stage) → Outcome (bare heading; as-of qualifiers go in a bold first line) → What Worked → What I Got Wrong (Analyst Side) (with `### Meta-insight` at its end when there is one) → Lessons / Updates to Framework → optional tail sections in this order: Reusable Framework: `<Setup-Type>` Plays, Specific Data Points (For Reference), Open Questions / Followups, Cross-References, Updates Log. Pure method / analysis-only studies (no structure recommended, no analyst error — e.g. `6981-2026-06.md`, `nq-2026-07.md`) omit What Worked / What I Got Wrong.
 4. Add a row to the index above.
 5. If the case yields new pitfalls, add files under [`../pitfalls/`](../pitfalls/index.md) and link them from this case study.

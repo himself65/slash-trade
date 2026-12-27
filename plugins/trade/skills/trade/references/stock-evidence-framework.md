@@ -3,7 +3,7 @@ type: Framework
 title: Five-Pillar Single-Stock Read
 description: Every single-stock analysis weighs five evidence pillars (tape and options, news and catalysts, fundamentals, retail sentiment, macro) before a direction or structure call. Covers sources, freshness rules and traps for each pillar, and how to combine them.
 tags: [framework, single-stock, news, fundamentals, retail-sentiment, macro, options-flow, synthesis]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Five-Pillar Single-Stock Read

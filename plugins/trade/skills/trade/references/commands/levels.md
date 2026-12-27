@@ -3,7 +3,7 @@ type: Command Reference
 title: "/trade levels [roots]"
 description: Draw the current ICT level map for futures (default ES, NQ, GC, CL) — liquidity pools with their raid status, session highs and lows, opens, unfilled fair value gaps, the dealing range — as a table, a chart page and a TradingView Pine script, computed by a bundled script from Unusual Whales futures candles.
 tags: [command, levels, ict, futures, es, nq, gc, cl, liquidity, fvg, pine-script]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # /trade levels [roots]

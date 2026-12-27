@@ -5,7 +5,7 @@ description: Each ITM→ATM LEAPS roll resets vega, halves delta, pays bid-ask t
 severity: MEDIUM
 appliesTo: leaps, position-management, stock-replacement
 tags: [roll, vega, capital-mgmt, leaps]
-timestamp: 2026-05-09T03:02:13Z
+generated: { by: "project:slash-trade", at: "2026-05-09T03:02:13Z" }
 ---
 
 ## Roll frequency is independent from IV thesis — over-rolling kills the alpha

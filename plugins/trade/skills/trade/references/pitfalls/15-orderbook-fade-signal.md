@@ -5,7 +5,7 @@ description: When AH bid/ask size ratio exceeds 5:1 at a price extreme, thin liq
 severity: MEDIUM
 appliesTo: after-hours, scalping
 tags: [order-book, fade, ah, mean-reversion]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## AH order-book lopsidedness is a fade signal at extremes

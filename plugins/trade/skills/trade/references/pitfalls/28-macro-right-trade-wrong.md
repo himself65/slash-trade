@@ -5,7 +5,7 @@ description: Being right on the economy is not being right on the trade. Before 
 severity: HIGH
 appliesTo: macro-framing, directional, event, thematic, position-sizing
 tags: [macro, priced-in, catalyst, carry, expression, contamination, sizing, druckenmiller]
-timestamp: 2026-07-30T05:10:00Z
+generated: { by: "project:slash-trade", at: "2026-07-30T05:10:00Z" }
 ---
 
 ## A correct macro call is not a profitable trade — priced-in, timing, contamination and sizing kill it separately

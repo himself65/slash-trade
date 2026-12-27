@@ -3,7 +3,7 @@ type: Framework
 title: Parent-Order Flow Classification (母单净流向 × Volatility × Trend)
 description: Eight-cell state matrix reading trend × volatility × parent-order (母单) net flow into accumulation / momentum / distribution / capitulation states, with measurement caveats — a "who is buying, who is selling" state read, not an entry signal.
 tags: [parent-order, 母单, capital-flow, accumulation, distribution, tape-reading, state-matrix]
-timestamp: 2026-07-23T00:00:00Z
+generated: { by: "project:slash-trade", at: "2026-07-23T00:00:00Z" }
 ---
 
 # Parent-Order Flow Classification (母单净流向 × Volatility × Trend)

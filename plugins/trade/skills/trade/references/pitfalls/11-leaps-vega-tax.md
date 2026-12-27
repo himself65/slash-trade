@@ -5,7 +5,7 @@ description: Holding a LEAPS through earnings is an implicit short-vol bet; IV c
 severity: HIGH
 appliesTo: leaps, earnings
 tags: [vega, iv-crush, hedge]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## LEAPS through earnings = unhedged vega tax

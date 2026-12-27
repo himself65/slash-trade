@@ -3,7 +3,7 @@ type: Framework
 title: Macro Analysis Framework (pricing before forecasting)
 description: Turning macro reading into a tradeable judgment — the seven questions any macro call must answer, the seven-stage pipeline (marginal driver → micro-to-macro → market-implied pricing → second derivative → price as evidence → cross-asset confirmation → expression & sizing), the eight dashboard families mapped to this stack's data tiers, and the eight output modes (morning note, EOD review, weekly, pre-trade consult, monthly regime review, 13F, divergence watch, thematic deep dive). Load for macro regime reads, data prints, digesting a brokerage macro report, or translating a macro view into an equity/options expression.
 tags: [macro, regime, market-implied-pricing, second-derivative, cross-asset, expression, position-sizing, morning-note, dashboard, druckenmiller]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # Macro Analysis Framework (pricing before forecasting)

@@ -5,7 +5,7 @@ description: Before calling one wing of an event "safe" from the name's past rea
 severity: HIGH
 appliesTo: earnings, event-trades, premium-selling, credit-spread, event-vrp
 tags: [small-sample, tail-asymmetry, event-vrp, earnings-history, base-rate, binomial, one-sided-premium-selling]
-timestamp: 2026-11-05T00:00:00Z
+generated: { by: "project:slash-trade", at: "2026-11-05T00:00:00Z" }
 ---
 
 ## A handful of earnings reactions cannot show tail asymmetry

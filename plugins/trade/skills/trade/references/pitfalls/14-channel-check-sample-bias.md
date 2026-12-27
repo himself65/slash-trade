@@ -5,7 +5,7 @@ description: One channel-check call is n=1 and self-selects aggressive spenders;
 severity: HIGH
 appliesTo: channel-check, fundamental
 tags: [sample-bias, confluence]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Single channel-check is a sample, not a population

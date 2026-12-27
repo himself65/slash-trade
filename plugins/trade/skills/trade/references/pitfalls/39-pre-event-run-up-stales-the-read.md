@@ -5,7 +5,7 @@ description: When a name moves a large share of its event implied move in the on
 severity: HIGH
 appliesTo: earnings, event-trades, premium-selling, credit-spread, structure-selection
 tags: [pre-event-drift, run-up, stale-read, re-run-gate, event-implied-move, short-call-spread, information-leakage]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## A run-up into the print makes the pre-print read stale

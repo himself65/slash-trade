@@ -3,7 +3,7 @@ type: Command Reference
 title: /trade setup
 description: Scaffold a personal knowledge OKF bundle (substack, X, writedowns) in a user-chosen directory.
 tags: [command, setup, knowledge-base, scaffolding]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:00:28Z" }
 ---
 
 # /trade setup
@@ -54,7 +54,7 @@ If the user expects large collections (tens of MB and up), **ask whether they wa
 
 **Idempotency rules:**
 
-- If a file already exists, **do not overwrite**. Skip silently.
+- If a file already exists, **do not overwrite**. Skip silently. Notes and templates from an older setup (OKF v0.1, with `timestamp` and the trade state in `status`) keep working; migrate them only when the user asks, per [`../OKF.md`](../OKF.md).
 - If a directory already exists, ensure templates and `.gitkeep` files are present.
 - After running, list which files were created vs skipped.
 
