@@ -5,7 +5,7 @@ description: When a name's IV sits in the bottom decile of its own year AND a sc
 severity: HIGH
 appliesTo: vega, structure-selection, low-iv, pre-earnings, calendar, long-call, timing
 tags: [iv-floor, iv-rank, vega, pre-earnings-ramp, theta, vega-theta-ratio, calendar, t-minus-1-conversion, vrp-window, event-clock]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 ## An IV floor with a dated catalyst on the clock is a long-vega regime — express it as a ramp trade, not a purchase

@@ -5,7 +5,7 @@ description: High-IV pump-dump names (APP, MSTR, COIN, PLTR) oscillate faster th
 severity: HIGH
 appliesTo: high-vol, single-name
 tags: [manipulator, premium-selling, scalping]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Recognize "manipulator-tape" names — sell premium, don't buy direction

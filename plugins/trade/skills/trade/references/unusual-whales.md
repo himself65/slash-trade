@@ -3,7 +3,7 @@ type: Data Source
 title: Unusual Whales — direct API access (subscription-gated)
 description: How to use a live Unusual Whales subscription directly — availability gate, auth headers, endpoint map by trading question, scope/entitlement handling, and verified field traps. Skip the whole tier when no key is present and fall back to TradingView.
 tags: [data-source, unusual-whales, options-flow, dark-pool, gex, iv-rank, api]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Unusual Whales — direct access

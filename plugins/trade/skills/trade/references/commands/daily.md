@@ -3,7 +3,7 @@ type: Command Reference
 title: "/trade daily <TICKER>"
 description: The repeatable one-name daily read — tape, activity gate, block (大单) filtering, dark-pool baseline, IV term structure, dealer GEX + max pain, sector cross-check — ending in a named composite state and explicit falsification signposts. Read-only, not investment advice.
 tags: [command, daily, block-flow, 大单, volume, max-pain, gex, iv-term-structure, dark-pool, opex, routine]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # /trade daily &lt;TICKER&gt;

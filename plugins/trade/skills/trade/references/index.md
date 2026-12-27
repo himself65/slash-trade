@@ -1,14 +1,13 @@
 ---
-type: Index
-title: Trade Knowledge Base — Bundle Root
-description: OKF v0.1 entry point for the curated trade knowledge bundle — frameworks, 42 pitfalls, case studies, command references.
-tags: [index, okf, bundle-root, trading]
-timestamp: 2026-12-23T20:00:00Z
+okf_version: "0.3"
+title: Trade Knowledge Base
+description: Options-trading frameworks, 42 pitfalls, worked case studies and command workflows for the `trade` skill. Use it for US-equity options, futures and macro trade questions.
+license: AGPL-3.0-only
 ---
 
 # Trade Knowledge Base
 
-The curated, shared knowledge bundle behind the `trade` skill. It is an **[Open Knowledge Format (OKF) v0.1](OKF.md)** bundle: a graph of markdown concept files with YAML frontmatter, loaded lazily via the situation → reference map in [`commands/analysis.md`](commands/analysis.md). The single entry point and always-on context is [`../SKILL.md`](../SKILL.md).
+The curated, shared knowledge bundle behind the `trade` skill. It is an **[Open Knowledge Format (OKF) v0.3](OKF.md)** bundle: a graph of markdown concept files with YAML frontmatter, loaded lazily via the situation → reference map in [`commands/analysis.md`](commands/analysis.md). The single entry point and always-on context is [`../SKILL.md`](../SKILL.md).
 
 ## Conformance
 

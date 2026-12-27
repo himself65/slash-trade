@@ -5,7 +5,7 @@ description: Publishing "buy $216–235" alongside "below $216 I'm wrong" gives 
 severity: HIGH
 appliesTo: entry-timing, position-sizing, risk-management, directional, swing, post-event, trade-planning
 tags: [entry-zone, invalidation, stop-placement, position-sizing, atr, noise-band, trade-plan, retracement, post-event, degenerate-sizing]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## An entry zone and an invalidation level are two different prices — they need a measured gap

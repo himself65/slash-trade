@@ -5,7 +5,7 @@ description: Match both delta and vega to IV regime; a bullish view can be expre
 severity: HIGH
 appliesTo: directional, structure-selection, low-iv, high-iv
 tags: [vega, structure-selection, credit-vs-debit, iv-regime]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 ## Direction and vega are independent axes — match BOTH to regime

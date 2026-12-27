@@ -5,7 +5,7 @@ description: In manipulator/high-vol names, book 60-70% of expected move and clo
 severity: MEDIUM
 appliesTo: volatile-tape, exit
 tags: [take-profit, discipline, mechanical-exit]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Take-profit discipline beats target-price obsession

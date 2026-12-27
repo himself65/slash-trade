@@ -5,7 +5,7 @@ description: When a thesis precondition breaks, exit or reverse instead of holdi
 severity: HIGH
 appliesTo: all
 tags: [discipline, sunk-cost, reversal]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## When thesis premise is invalidated, FLIP — don't hold

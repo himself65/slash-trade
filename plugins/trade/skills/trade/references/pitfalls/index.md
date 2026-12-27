@@ -1,11 +1,3 @@
----
-type: Index
-title: Trading Pitfalls — Index
-description: Lookup index for 42 analytical and risk-management biases to avoid in directional/options/futures trades; load individual files by trade type.
-tags: [index, pitfalls, biases]
-timestamp: 2026-12-23T18:00:00Z
----
-
 # Trading Pitfalls
 
 42 analytical and risk-management biases to avoid when evaluating directional/options/futures trades. One file per rule, designed for lazy loading — read individual files only when relevant. This is the OKF navigable index for this directory; see [`../OKF.md`](../OKF.md) for the format, [`../index.md`](../index.md) for the bundle root.
@@ -102,7 +94,7 @@ timestamp: 2026-12-23T18:00:00Z
 ## Adding a New Pitfall (OKF-conformant)
 
 1. Copy [`_template.md`](_template.md) to `NN-slug.md` (next sequential number).
-2. Fill out the OKF frontmatter — `type: Trading Pitfall`, `title`, `description`, `severity`, `appliesTo`, `tags` (YAML array), `timestamp` (ISO 8601). See [`../OKF.md`](../OKF.md) for the schema.
+2. Fill out the OKF frontmatter — `type: Trading Pitfall`, `title`, `description`, `severity`, `appliesTo`, `tags` (YAML array), `generated` (`by`, `at`). See [`../OKF.md`](../OKF.md) for the schema.
 3. Write rule + why it matters + how to apply.
 4. Cross-link the relevant case study under [`../ticker/`](../ticker/index.md) with a relative markdown link.
 5. Add a row to the table above.

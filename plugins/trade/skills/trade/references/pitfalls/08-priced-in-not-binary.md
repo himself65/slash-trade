@@ -5,7 +5,7 @@ description: Quantify the % of a news event already priced (reaction vs NPV) and
 severity: MEDIUM
 appliesTo: event, news-driven
 tags: [priced-in, sizing]
-timestamp: 2026-05-09T02:45:35Z
+generated: { by: "project:slash-trade", at: "2026-05-09T02:45:35Z" }
 ---
 
 ## "Priced in" is not binary — estimate the percentage

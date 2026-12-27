@@ -5,7 +5,7 @@ description: Never pick contracts/shares first and then divide the risk budget t
 severity: HIGH
 appliesTo: position-sizing, risk-management, futures, index-futures, day-trading, intraday, entry-timing, stop-placement, leverage
 tags: [position-sizing, stop-loss, atr, noise-band, risk-per-trade, futures, mnq, nq, martingale, averaging-down, leverage, slippage, invalidation]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Stop distance is an INPUT — position size is the OUTPUT

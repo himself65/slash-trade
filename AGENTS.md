@@ -77,7 +77,7 @@ The pattern is modeled on [`pbakaus/impeccable`](https://github.com/pbakaus/impe
 2. **Subcommand-specific instructions live in `references/commands/<name>.md`** and are lazy-loaded only when the user invokes that subcommand.
 3. **Reference content (pitfalls, case studies, frameworks) is lazy-loaded** too — `analysis.md` carries the situation → reference map so the model only reads the specific pitfall / case study files the current question needs.
 
-The `references/` tree is an **Open Knowledge Format (OKF) v0.1** bundle: every pitfall, case study, and framework is a typed markdown concept with YAML frontmatter (`type`, `title`, `description`, `tags`, `timestamp`), cross-linked into a graph and navigated via `index.md` (each directory keeps a one-line `README.md` stub for GitHub rendering). See `references/OKF.md` for the type vocabulary and schema; record notable additions in `references/log.md`.
+The `references/` tree is an **Open Knowledge Format (OKF) v0.3** bundle: every pitfall, case study, and framework is a typed markdown concept with YAML frontmatter (`type`, `title`, `description`, `tags`, `generated`), cross-linked into a graph and navigated via `index.md` (each directory keeps a one-line `README.md` stub for GitHub rendering). See `references/OKF.md` for the type vocabulary and schema; record notable additions in `references/log.md`.
 
 ### Routing rules (from SKILL.md)
 
@@ -93,7 +93,7 @@ The `references/` tree is an **Open Knowledge Format (OKF) v0.1** bundle: every 
 - `name` — must match the skill directory name; lowercase letters / digits / hyphens, ≤ 64 chars.
 - `description` — the trigger definition (comprehensive list of phrases, not a summary). **Hard cap: 1024 characters** — `skill-lint` fails the build past it, so keep it tight.
 - `license` — `AGPL-3.0-only`, the same value as in both plugin manifests; it travels with skill-only installs, which do not include the root `LICENSE`.
-- `metadata` — a string→string map (skill-lint requirement); used here to declare OKF conformance (`okf_version: "0.1"`, `okf_conformance: references/OKF.md`).
+- `metadata` — a string→string map (skill-lint requirement); used here to declare OKF conformance (`okf_version: "0.3"`, `okf_conformance: references/OKF.md`).
 
 Version lives in `plugins/trade/plugin.json`, not in SKILL.md frontmatter.
 
@@ -105,7 +105,7 @@ Version lives in `plugins/trade/plugin.json`, not in SKILL.md frontmatter.
 
 **Limit for contributors:** use public sources only, and leave out anyone's own fills, P/L and account size.
 
-- **New pitfall**: copy `plugins/trade/skills/trade/references/pitfalls/_template.md` → `pitfalls/NN-slug.md` (fill the OKF frontmatter — `type`, `title`, `description`, `tags`, `timestamp` — per `references/OKF.md`), then add a row to `pitfalls/index.md` and a dated entry to `references/log.md`. Also add the pitfall to the relevant situation row in `references/commands/analysis.md`.
+- **New pitfall**: copy `plugins/trade/skills/trade/references/pitfalls/_template.md` → `pitfalls/NN-slug.md` (fill the OKF frontmatter — `type`, `title`, `description`, `tags`, `generated` — per `references/OKF.md`), then add a row to `pitfalls/index.md` and a dated entry to `references/log.md`. Also add the pitfall to the relevant situation row in `references/commands/analysis.md`.
 - **New case study**: copy `plugins/trade/skills/trade/references/ticker/_template.md` → `ticker/<ticker>-YYYY-MM.md` (fill the OKF frontmatter), then add a row to `ticker/index.md` and a dated entry to `references/log.md`. Cross-link from `references/commands/analysis.md` if it pattern-matches a common situation.
 - **Strategy update**: edit `references/strategies.md` directly — flat by design.
 - **New subcommand**: add a row to the Commands table in `SKILL.md`, update the Routing rules if needed, and create `references/commands/<name>.md`.

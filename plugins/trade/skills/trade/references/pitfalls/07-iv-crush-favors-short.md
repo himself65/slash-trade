@@ -5,7 +5,7 @@ description: High IV Rank (>70) favors selling premium; long premium can lose ev
 severity: HIGH
 appliesTo: earnings, high-iv
 tags: [iv-crush, vega, structure-selection]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## IV crush benefits SHORT premium structures, not long ones

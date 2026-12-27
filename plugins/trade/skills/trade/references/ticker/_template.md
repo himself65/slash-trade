@@ -5,11 +5,11 @@ description: One-line key lesson — what an agent reads to decide whether to lo
 ticker: TICKER
 event: e.g., Q1 2026 earnings, Investor Day, FDA decision
 date: YYYY-MM-DD
-status: open | closed
+x-trade-status: open | closed
 result: how the read or structure turned out (e.g., direction right, structure capped the gain)
 structures: comma-separated structure names (e.g., bull-put-spread, jade-lizard)
 tags: [comma, separated, trade, tags]
-timestamp: YYYY-MM-DDTHH:MM:SSZ
+generated: { by: "<tool>/<model>", at: "YYYY-MM-DDTHH:MM:SSZ" }
 ---
 
 # {Ticker} {Event} Trade Case Study ({Month YYYY})

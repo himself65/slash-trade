@@ -5,7 +5,7 @@ description: The same number can beat consensus and miss the bogey, and the stoc
 severity: HIGH
 appliesTo: earnings, post-earnings, fundamentals, guidance, saas-metrics
 tags: [bogey, whisper, consensus, stale-consensus, guide-flow-through, net-new-arr, scorecard-metric, beat-and-raise, adjusted-metrics]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Grade a print against the buy-side bogey, not sell-side consensus

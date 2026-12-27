@@ -5,7 +5,7 @@ description: One-line relevance summary — what an agent reads to decide whethe
 severity: HIGH | MEDIUM | LOW
 appliesTo: comma-separated trade types (e.g., earnings, directional, channel-check)
 tags: [comma, separated, short, tags]
-timestamp: YYYY-MM-DDTHH:MM:SSZ
+generated: { by: "<tool>/<model>", at: "YYYY-MM-DDTHH:MM:SSZ" }
 ---
 
 ## Rule Title Here

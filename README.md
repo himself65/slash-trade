@@ -62,13 +62,13 @@ Multi-leg options trading assistant with concrete strikes, IV-aware structures, 
 
 ## Open Knowledge Format
 
-The skill's knowledge base is an **[Open Knowledge Format (OKF) v0.1](plugins/trade/skills/trade/references/OKF.md)** bundle — a portable, vendor-neutral graph of markdown concept files with YAML frontmatter, navigable via `index.md` and version-controlled alongside the code. Each pitfall, case study, and framework is a typed concept.
+The skill's knowledge base is an **[Open Knowledge Format (OKF) v0.3](plugins/trade/skills/trade/references/OKF.md)** bundle — a portable, vendor-neutral graph of markdown concept files with YAML frontmatter, navigable via `index.md` and version-controlled alongside the code. Each pitfall, case study, and framework is a typed concept.
 
 - [`references/OKF.md`](plugins/trade/skills/trade/references/OKF.md) — type vocabulary, frontmatter schema, and conformance contract
 - [`references/index.md`](plugins/trade/skills/trade/references/index.md) — the bundle root / graph entry point
 - [`references/log.md`](plugins/trade/skills/trade/references/log.md) — chronological change history
 
-Learn more about OKF: [Google Cloud announcement](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/) · [spec & tooling](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf).
+Learn more about OKF: [Google Cloud announcement](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/) · [spec & tooling](https://github.com/open-knowledge-format/open-knowledge-format).
 
 ## Bugs & Feature Requests
 

@@ -3,7 +3,7 @@ type: Framework
 title: Options Strategy Selection Framework
 description: Match options structures to IV regime, direction, and asymmetry; covers bull-conviction count, LEAPS replacement, VIX hedges, position management.
 tags: [strategy-selection, iv-regime, vega, asymmetry, vix-hedge, leaps]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # Options Strategy Selection Framework

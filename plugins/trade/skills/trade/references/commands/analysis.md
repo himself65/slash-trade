@@ -3,7 +3,7 @@ type: Command Reference
 title: "/trade analysis [ticker | situation]"
 description: Default analysis flow — preflight (knowledge dir, vega sanity, market data) then a situation → reference map.
 tags: [command, analysis, preflight, routing]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 # /trade analysis [ticker | situation]

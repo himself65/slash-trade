@@ -21,7 +21,7 @@ description: >
   止损 / leverage, macro (宏观, 晨报, 收盘复盘, CPI / FOMC).
   Pitfalls, frameworks, case studies.
 metadata:
-  okf_version: "0.1"
+  okf_version: "0.3"
   okf_conformance: references/OKF.md
 ---
 

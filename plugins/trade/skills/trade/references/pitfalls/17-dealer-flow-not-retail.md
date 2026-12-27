@@ -5,7 +5,7 @@ description: Retail-psychology stories (CC buyback, tax avoidance) don't move la
 severity: HIGH
 appliesTo: options-flow, expiry, dealer-gamma
 tags: [dealers, flow, retail-fallacy, gamma]
-timestamp: 2026-05-09T03:02:13Z
+generated: { by: "project:slash-trade", at: "2026-05-09T03:02:13Z" }
 ---
 
 ## Dealer flow + 0DTE drive options-related price moves, not retail psychology

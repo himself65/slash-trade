@@ -5,7 +5,7 @@ description: Ranking options blocks by premium without filtering spread legs and
 severity: HIGH
 appliesTo: flow-analysis, block-flow, options-flow, earnings, parent-order, report
 tags: [multi-leg, spread-legs, block-flow, options-flow, aggressor-side, buy-write, false-signal, 大单]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Check the multi-leg share before reading direction off an options block

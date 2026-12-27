@@ -1,9 +1,7 @@
 ---
-type: Index
-title: Personal Trade Knowledge — Index
-description: Entry point for your private trade-knowledge OKF bundle — substack, X, and writedowns scanned alongside the curated library.
-tags: [index, knowledge-base, personal]
-timestamp: 2026-12-23T18:00:00Z
+okf_version: "0.3"
+title: Personal Trade Knowledge
+description: Your private trading notes, research digests and imported posts. Use it with the curated trade library for questions on the tickers and themes named here.
 ---
 
 # Personal Trade Knowledge
@@ -22,11 +20,11 @@ External posts usually arrive as a **PDF export**, a **screenshot**, or a **link
 2. The `import` flow reads the artifact, extracts fields per `_template.yaml`, and writes a structured YAML here. Example output: `substack/anonresearch-nvda-thesis.yaml`.
 3. A copy of the source file is kept in a corpus under `corpora/` (or `$TRADE_CORPUS_DIR`) so the YAML can be re-checked later. The original is never modified or deleted — remove it yourself if you want to.
 
-Parsed YAML artifacts are kept as structured-data OKF concepts. Their fields map to the OKF standard set: `source` → `type`, `title` → `title`, `url` → `resource`, `date` → `timestamp`, `tags` → `tags`.
+Parsed YAML artifacts are assets in OKF terms: only `.md` files with a `type` are concepts. The `trade` skill finds them by filename all the same.
 
 ### User-authored writedowns — direct markdown
 
-Writedowns are your own notes (trade journal, thesis docs, channel-check summaries, post-mortems). You write them yourself, no parsing needed — each is an OKF markdown concept with `type: Writedown` in its frontmatter.
+Writedowns are your own notes (trade journal, thesis docs, channel-check summaries, post-mortems). You write them yourself, no parsing needed — each is an OKF markdown concept with `type: Writedown` in its frontmatter. Record where the trade stands in `x-trade-status`; OKF keeps `status` for the document itself (`draft`, `stable`, `deprecated`).
 
 1. Copy `writedowns/_template.md` → `writedowns/YYYY-MM-DD-<topic>.md`
 2. Fill in the frontmatter and body

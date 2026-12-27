@@ -5,7 +5,7 @@ description: A data print has seven separable dimensions (level, direction, acce
 severity: HIGH
 appliesTo: macro-framing, data-print, earnings-revisions, thematic, regime-identification
 tags: [second-derivative, acceleration, breadth, surprise, persistence, inflation, earnings-revisions, macro]
-timestamp: 2026-07-30T05:10:00Z
+generated: { by: "project:slash-trade", at: "2026-07-30T05:10:00Z" }
 ---
 
 ## Read the second derivative, not the level — "weak but improving" beats "strong but decelerating"

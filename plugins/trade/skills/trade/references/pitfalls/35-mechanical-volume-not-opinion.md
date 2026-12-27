@@ -5,7 +5,7 @@ description: Convertible pricings, secondaries, exchange offers, index rebalance
 severity: HIGH
 appliesTo: flow-analysis, block-flow, daily, report, dark-pool, options-flow, parent-order
 tags: [corporate-action, convertible, delta-hedge, qualified-contingent-trade, dark-pool, mechanical-volume, edgar, 大单, attribution]
-timestamp: 2026-08-21T17:30:00Z
+generated: { by: "project:slash-trade", at: "2026-08-21T17:30:00Z" }
 ---
 
 ## Check for a corporate action before reading volume as positioning

@@ -5,7 +5,7 @@ description: A "max 2% per trade" rule bounds one trade, not one day, week, or d
 severity: HIGH
 appliesTo: risk-management, position-sizing, futures, day-trading, intraday, drawdown, tilt, portfolio-heat
 tags: [daily-loss-limit, drawdown, de-gearing, consecutive-losses, correlation, portfolio-heat, tilt, revenge-trading, risk-of-ruin, recovery-asymmetry, futures]
-timestamp: 2026-07-30T12:00:00Z
+generated: { by: "project:slash-trade", at: "2026-07-30T12:00:00Z" }
 ---
 
 ## A per-trade risk cap is not risk management — it bounds one trade, not one day

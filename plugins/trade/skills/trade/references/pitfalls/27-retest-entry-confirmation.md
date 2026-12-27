@@ -5,7 +5,7 @@ description: Entry timing on a retest is the volume-confirmed hold, not the pric
 severity: HIGH
 appliesTo: entry-timing, directional, tape-reading, position-sizing, retest, pullback
 tags: [retest, pullback, entry-timing, moving-average, breakout, blow-off, volume-confirmation, parabolic, extension, schelling-point, diamond-hands]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## A pullback entry is the confirmed HOLD, not the touch — a retest probes WHO holds the level

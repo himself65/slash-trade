@@ -1,22 +1,17 @@
----
-type: Changelog
-title: Trade Knowledge Base — Change Log
-description: Chronological history of the curated trade knowledge bundle — pitfalls, case studies, and frameworks added over time.
-tags: [log, changelog, history]
-timestamp: 2026-12-23T20:00:00Z
----
-
 # Change Log
 
 OKF reserved `log.md` — chronological history of this knowledge bundle, most recent first. Append a dated entry whenever you add or materially revise a concept (see [`OKF.md`](OKF.md) conformance checklist).
 
-## 2026-12-23 — Release v1.1.0
+## 2026-12-27
 
-- **Framework.** [`spx-0dte-framework.md`](spx-0dte-framework.md): same-day SPX options. A 245-session test found no edge in fixed butterflies, exit rules or GEX strikes, and found that prior-day gamma does track the afternoon range. Adds an entry gate, an exit clock, a minute-level news check and a post-mortem order. Routed from `commands/analysis.md`.
-- **Data notes.** [`unusual-whales.md`](unusual-whales.md) §6: which SPX root each endpoint wants, and 429 handling in bulk pulls. [`gamma-framework.md`](gamma-framework.md): GEX on SPX 0DTE is for range, not for a pin strike.
+- **v1.2.0 · Format.** The bundle now targets OKF v0.3. `generated: { by, at }` replaces `timestamp`. Only the root [`index.md`](index.md) keeps frontmatter, and it now carries bundle metadata. Date headings in this log are plain dates. See [`OKF.md`](OKF.md).
+- **v1.2.0 · Case studies and writedowns.** The trade's state moves from `status` to `x-trade-status`, because OKF reserves `status` for the document's lifecycle.
+- **v1.2.0 · Commands.** `/trade import` records the source of a digest in `sources`. Notes in the older format still load, and `/trade setup` does not rewrite them.
 
-## 2026-12-23 — Release v1.0.0
+## 2026-12-23
 
-- **Skill.** One `trade` skill with six subcommands: `setup`, `import`, `report`, `daily`, `levels` and `analysis`. See [`../SKILL.md`](../SKILL.md).
-- **Library.** 42 [pitfalls](pitfalls/index.md), 15 [case studies](ticker/index.md) written as worked examples from public data, and the frameworks listed in [`index.md`](index.md).
-- **Hosts.** One plugin directory serves Claude Code and OpenAI Codex.
+- **v1.1.0 · Framework.** [`spx-0dte-framework.md`](spx-0dte-framework.md): same-day SPX options. A 245-session test found no edge in fixed butterflies, exit rules or GEX strikes, and found that prior-day gamma does track the afternoon range. Adds an entry gate, an exit clock, a minute-level news check and a post-mortem order. Routed from `commands/analysis.md`.
+- **v1.1.0 · Data notes.** [`unusual-whales.md`](unusual-whales.md) §6: which SPX root each endpoint wants, and 429 handling in bulk pulls. [`gamma-framework.md`](gamma-framework.md): GEX on SPX 0DTE is for range, not for a pin strike.
+- **v1.0.0 · Skill.** One `trade` skill with six subcommands: `setup`, `import`, `report`, `daily`, `levels` and `analysis`. See [`../SKILL.md`](../SKILL.md).
+- **v1.0.0 · Library.** 42 [pitfalls](pitfalls/index.md), 15 [case studies](ticker/index.md) written as worked examples from public data, and the frameworks listed in [`index.md`](index.md).
+- **v1.0.0 · Hosts.** One plugin directory serves Claude Code and OpenAI Codex.

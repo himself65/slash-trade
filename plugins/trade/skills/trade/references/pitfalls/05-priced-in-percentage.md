@@ -5,7 +5,7 @@ description: Gauge how much of a news event is already priced in by comparing th
 severity: MEDIUM
 appliesTo: news-driven, event
 tags: [priced-in, reaction-size]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Don't overreact to a single news event — check if it's priced in

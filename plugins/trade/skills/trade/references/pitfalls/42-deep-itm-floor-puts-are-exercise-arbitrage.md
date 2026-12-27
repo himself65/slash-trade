@@ -5,7 +5,7 @@ description: Floor-crossed put prints with delta near -1, no time value and size
 severity: HIGH
 appliesTo: flow-analysis, block-flow, daily, report, options-flow, put-call-ratio, opex
 tags: [deep-itm, floor-trade, short-stock-interest, exercise, early-exercise, open-interest, put-premium, mechanical-volume, 大单, attribution]
-timestamp: 2026-12-17T23:59:00Z
+generated: { by: "project:slash-trade", at: "2026-12-17T23:59:00Z" }
 ---
 
 ## Deep-ITM floor put baskets are exercise arbitrage, not put selling

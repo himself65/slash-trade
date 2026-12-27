@@ -3,7 +3,7 @@ type: Framework
 title: Overnight Index-Futures Framework (夜盘 read)
 description: Answering "what is driving NQ/ES right now" during the Globex overnight session — tape vs prior settle, the three-complex divergence read, the catalyst clock, attribution discipline, and scenario output. Includes data-source caveats for the TradingView and Unusual Whales stack.
 tags: [overnight, globex, nq, es, index-futures, macro, divergence, catalyst-clock, session-structure, data-freshness]
-timestamp: 2026-12-23T18:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
 ---
 
 # Overnight Index-Futures Framework (夜盘 read)

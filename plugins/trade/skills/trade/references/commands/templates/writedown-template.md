@@ -7,8 +7,14 @@ date: YYYY-MM-DD
 tickers: <comma-separated-lowercase-tickers>
 tags: [comma, separated, tags]
 kind: thesis | journal | post-mortem | channel-check | research
-status: open | closed | watching
-timestamp: YYYY-MM-DDTHH:MM:SSZ
+x-trade-status: open | closed | watching
+# by: "human:<your-id>" when you write the note yourself, "<tool>/<model>" when an agent does.
+generated: { by: "<tool>/<model>", at: "YYYY-MM-DDTHH:MM:SSZ" }
+# For a digest of outside research, name what it was made from; otherwise delete this block.
+sources:
+  - id: <short-source-slug>
+    resource: <URL, or /corpora/... path of the kept copy>
+    title: <source title>
 ---
 
 # {YYYY-MM-DD} — {Topic}

@@ -5,7 +5,7 @@ description: Asymmetry is a third axis past direction and vega; when bull-convic
 severity: HIGH
 appliesTo: structure-selection, earnings, directional, high-conviction
 tags: [jade-lizard, iron-condor, calendar, asymmetry, upside-cap, bull-conviction, tail-event, structure-selection]
-timestamp: 2026-12-23T20:00:00Z
+generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
 ---
 
 ## Capped-upside structures are forbidden in high-conviction bull setups — asymmetry is a third axis beyond direction and vega
