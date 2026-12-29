@@ -1,9 +1,9 @@
 ---
 type: Command Reference
 title: /trade setup
-description: Scaffold a personal knowledge OKF bundle (substack, X, writedowns) in a user-chosen directory.
-tags: [command, setup, knowledge-base, scaffolding]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:00:28Z" }
+description: Scaffold a personal knowledge OKF bundle (substack, X, writedowns) in a user-chosen directory, and record the user's own news source.
+tags: [command, setup, knowledge-base, scaffolding, news-source]
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:20:00Z" }
 ---
 
 # /trade setup
@@ -11,6 +11,8 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:00:28Z" }
 Scaffold a personal knowledge directory so the user can drop their own trading-related documents — substack posts, X / twitter threads, personal writedowns, screenshots, PDFs — that the `trade` skill loads alongside the curated pitfalls library and case studies.
 
 External content (substack, X) is parsed into structured **YAML** at ingestion time via `/trade import`. User-authored writedowns stay as **markdown**.
+
+`/trade setup news` runs step 7 alone, to add or change the news source without touching the knowledge directory.
 
 ## Workflow
 
@@ -131,11 +133,25 @@ So **if the user chose a path outside the current working directory** (e.g. a se
 
 Offer to write the line into the current host's global file for them (`~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`; append-only, deduped). If the chosen path is the default `./knowledge/` inside the current repo, skip this step.
 
+### 7. Record the user's news source
+
+The minute-level news check ([`../spx-0dte-framework.md`](../spx-0dte-framework.md) §5) and the news chart need headlines with a clock time. The skill ships none, so the source is the user's own.
+
+1. **Look for an existing `news_source:` line** in the project `AGENTS.md` / `CLAUDE.md`, then `~/.codex/AGENTS.md` / `~/.claude/CLAUDE.md`. If there is one, show it and ask whether to keep or change it.
+2. **Ask which source they use**, unless they already named it: a URL, a file path, or the name of a feed, terminal or connected tool. Say what makes one usable: headlines stamped to the minute or better, that the user has access to. More than one is fine, separated by commas, best first. Do not suggest or pick a provider. Skipping is a normal answer: write nothing, and say that `/trade setup news` adds it later.
+3. **Show the line and the file, then write it** once the user agrees. Naming the source in the request and asking to save it counts as agreement. The default is the current host's global file, so it works from any directory: `~/.claude/CLAUDE.md` under Claude Code, `~/.codex/AGENTS.md` under Codex. Use a project file only if the user asks, and warn them first if that file is committed to a shared or public repo.
+   ```
+   news_source: <URL, file path or name>
+   ```
+   Keep one such line per file: append it if there is none, and replace only that line if there is one.
+4. **Never store a secret.** If the URL carries a key, token or password, save it without that part and tell the user to keep the secret in an environment variable or in the tool's own sign-in.
+5. **Try the source once** if a tool in the session can open it, and report whether the headlines carry times. If it needs a sign-in or cannot be opened, say so and keep the line: the user can then paste headlines or export them to a file.
+
 ## Constraints
 
 - **The target path comes from the user**, in the request or in answer to the question. Never assume one.
-- **Never write outside the user-confirmed directory**, except the host clone's `.git/info/exclude` (4b) and the one `knowledge_path:` line the user agreed to add to an agent instructions file (step 6).
-- **Never overwrite existing files.** Skip and report. The `info/exclude` write is append-only and deduped.
+- **Never write outside the user-confirmed directory**, except the host clone's `.git/info/exclude` (4b) and the `knowledge_path:` and `news_source:` lines the user agreed to add to an agent instructions file (steps 6 and 7).
+- **Never overwrite existing files.** Skip and report. The `info/exclude` write is append-only and deduped. The one line setup may replace is an existing `news_source:` line the user asked to change.
 - **Never write the global gitignore, and never modify `git config`.** A global pattern hides the knowledge dir in the one repo meant to track it.
 - **Never commit, untrack files, or change a repo's visibility.** Report what needs doing and leave it to the user.
 

@@ -54,7 +54,7 @@ The curated, shared knowledge bundle behind the `trade` skill. It is an **[Open 
 
 | File | Command | What it does |
 |---|---|---|
-| [`commands/setup.md`](commands/setup.md) | `/trade setup` | Scaffold the user's personal knowledge OKF bundle. |
+| [`commands/setup.md`](commands/setup.md) | `/trade setup` | Scaffold the user's personal knowledge OKF bundle and record their news source. |
 | [`commands/import.md`](commands/import.md) | `/trade import` | Parse one raw artifact into a structured knowledge file. |
 | [`commands/report.md`](commands/report.md) | `/trade report` | Daily capital-flow / 资金流向 read (散户 / 大单 / 机构 proxied from options premium-flow). |
 | [`commands/daily.md`](commands/daily.md) | `/trade daily` | One-name daily 看盘 read — tape, activity gate, block (大单) filter ladder, dark-pool baseline, IV term/percentile, dealer GEX + max pain → a named composite state + falsification signposts. |
