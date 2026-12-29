@@ -4,7 +4,7 @@ OKF reserved `log.md` — chronological history of this knowledge bundle, most r
 
 ## 2026-12-29
 
-- **v1.4.0 · Script.** `scripts/news_tape.py` draws one trading day with the headlines on the price line, for any ticker. Headlines come from the user's own feed, set with a `news_source:` line. [`spx-0dte-framework.md`](spx-0dte-framework.md) §5 uses it.
+- **v1.4.0 · Script.** `scripts/news_tape.py` draws one trading day with the headlines on the price line, for any ticker. Headlines come from the user's own feed, set with a `news_source:` line that `/trade setup` asks for (`/trade setup news` for that step alone). [`spx-0dte-framework.md`](spx-0dte-framework.md) §5 uses it.
 - **v1.3.0 · Framework.** [`spx-0dte-framework.md`](spx-0dte-framework.md): a scheduled event has to pass a history check and a pricing check before it counts as a driver. Adds a 576-session comparison: SPY moves no more after FOMC minutes than on an ordinary afternoon, while rate-decision days move about 2.5 times as much.
 
 ## 2026-12-27

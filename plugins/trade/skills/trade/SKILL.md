@@ -121,7 +121,7 @@ Commands are written here in the Claude Code form, `/trade <command>`. Under Cod
 
 | Command | Description | Reference |
 |---|---|---|
-| `setup` | Scaffold a personal knowledge directory (`./knowledge/` by default) for substack posts, X / twitter threads, and writedowns | [references/commands/setup.md](references/commands/setup.md) |
+| `setup [news]` | Scaffold a personal knowledge directory (`./knowledge/` by default) for substack posts, X / twitter threads, and writedowns, and record the user's own news source (`setup news` for that step alone) | [references/commands/setup.md](references/commands/setup.md) |
 | `import <file_path or URL>` | Turn a raw artifact, article or link into structured YAML or a written digest inside the knowledge directory | [references/commands/import.md](references/commands/import.md) |
 | `report [tickers | basket]` | Today's capital-flow / 资金流向 read (散户 / 大单 / 机构 proxied from options premium-flow) across one or more names, as a comparison table + cross-section synthesis | [references/commands/report.md](references/commands/report.md) |
 | `daily <ticker>` | The repeatable one-name daily 看盘 read — tape, activity gate, 大单 block filter ladder, dark-pool baseline, IV term structure / percentile, dealer GEX + max pain, sector cross-check → a **named composite state** + falsification signposts | [references/commands/daily.md](references/commands/daily.md) |

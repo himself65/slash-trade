@@ -5,7 +5,8 @@ Multi-leg options trading assistant — concrete strikes, IV-aware structures, p
 ## Commands
 
 ```
-/trade setup                           # scaffold a personal knowledge directory
+/trade setup                           # scaffold a personal knowledge directory and record your news source
+/trade setup news                      # add or change the news source only
 /trade import <file_path | url>        # parse one PDF / screenshot / text artifact into YAML, or digest shared research
 /trade report [tickers | basket]       # today's capital-flow read
 /trade daily <ticker>                  # one-name daily read — blocks, volume, IV, GEX + max pain → named state
@@ -46,8 +47,7 @@ Full trigger list in the `description` field of `SKILL.md`.
    codex mcp add unusual-whales --url https://api.unusualwhales.com/api/mcp --bearer-token-env-var UNUSUAL_WHALES_API_KEY
    ```
    Without either, this tier is skipped and options flow falls back to the TradingView MCP's unusual-activity scan (unsigned, coarser).
-3. (Optional) Add `news_source: <your feed>` to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md` to match headlines to price moves by the minute. Use a source you have access to that stamps headlines to the minute. The skill ships no news and names no provider.
-4. (Optional) Run `/trade setup` once to scaffold a personal knowledge directory for substack posts, X / twitter threads, and writedowns.
+3. (Optional) Run `/trade setup` once. It scaffolds a personal knowledge directory for substack posts, X / twitter threads, and writedowns, then asks for your news source and saves it as a `news_source:` line in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. The source lets the skill match headlines to price moves by the minute, so use one you have access to that stamps headlines to the minute. The skill ships no news and names no provider. `/trade setup news` changes the source later.
 
 ## Reference Files
 

@@ -112,7 +112,7 @@ When a trade is up and the plan says sell, sell the planned part. When it is up 
 
 ## 5. Matching news to the minute
 
-Web articles rarely carry a clock time. Use the user's own time-stamped feed, then test each headline against one-minute bars before calling it a cause. The feed is the `news_source:` line in the user's `CLAUDE.md` or `AGENTS.md` (project, then `~/.claude/` or `~/.codex/`). Without that line, ask which feed they use. Do not pick a provider for them, and do not guess a minute from an article.
+Web articles rarely carry a clock time. Use the user's own time-stamped feed, then test each headline against one-minute bars before calling it a cause. The feed is the `news_source:` line in the user's `CLAUDE.md` or `AGENTS.md` (project, then `~/.claude/` or `~/.codex/`). Without that line, ask which feed they use and offer to save it ([`commands/setup.md`](commands/setup.md) step 7). Do not pick a provider for them, and do not guess a minute from an article.
 
 1. Mark the turning minutes on the index first, before reading any news.
 2. Pull the **most exposed names**, not only the index: chips for an AI order, rare-earth stocks for a China trade headline, long bonds for a data print. The minute they jump is when the market knew, and it can come before the feed's own stamp.

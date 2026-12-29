@@ -6,7 +6,7 @@ This file provides guidance to coding agents (Claude Code, OpenAI Codex, and any
 
 Personal options trading plugin marketplace for Claude Code and OpenAI Codex. Contains one plugin (`trade`) with a **single skill (`trade`) that exposes six subcommands** via the impeccable-style routing pattern:
 
-- `/trade setup` — asks the user where to scaffold a personal knowledge directory (default `./knowledge/`) and creates the substack / twitter / writedowns layout with templates
+- `/trade setup` — asks the user where to scaffold a personal knowledge directory (default `./knowledge/`) and creates the substack / twitter / writedowns layout with templates, then asks for the user's own news source (`/trade setup news` runs that step alone)
 - `/trade import <file_path>` — parses one raw artifact (PDF, screenshot, text) into structured YAML inside the knowledge directory
 - `/trade report [tickers | basket]` — today's capital-flow / 资金流向 read across one or more names (散户 / 大单 / 机构 from options premium-flow + dark pool)
 - `/trade daily <ticker>` — the repeatable one-name daily 看盘 read: tape → activity gate → 大单 block filter ladder → dark-pool baseline → IV term/percentile → dealer GEX + max pain → sector → a **named composite state** + falsification signposts. Routes here for "今天有没有大单 / 成交量怎么样 / IV 拉升了吗 / max pain 在哪 / 现在呢"

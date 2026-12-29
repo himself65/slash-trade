@@ -70,10 +70,7 @@ One chart shows a day of trading with the headlines written on it: which ones th
 
 **Bring your own news feed.** The project ships no headlines and is not tied to a provider. To set it up:
 
-1. **News:** pick a source you have access to that stamps headlines to the minute or better, such as your broker's news panel, a terminal or a squawk service. Ordinary web articles rarely carry a usable time. Add it to `~/.claude/CLAUDE.md` (Claude Code) or `~/.codex/AGENTS.md` (Codex), as a URL, a file path or a name:
-   ```
-   news_source: <your feed>
-   ```
+1. **News:** pick a source you have access to that stamps headlines to the minute or better, such as your broker's news panel, a terminal or a squawk service. Ordinary web articles rarely carry a usable time. Run `/trade setup news` and name it, as a URL, a file path or a name. The skill saves it as a `news_source:` line in `~/.claude/CLAUDE.md` (Claude Code) or `~/.codex/AGENTS.md` (Codex). You can also add that line by hand.
 2. **Prices:** set `UNUSUAL_WHALES_API_KEY`, or export one-minute prices from another source to a CSV of `HH:MM,price` rows in New York time.
 3. **Ask for it**, for example `/trade draw today's SPY tape with the news on it`. To run the script yourself, list the headlines in a JSON file ([the file behind the chart above](docs/news-tape-2026-12-29.json)):
    ```bash
