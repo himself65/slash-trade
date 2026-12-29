@@ -33,6 +33,7 @@ plugins/
         README.md
         scripts/
           ict_levels.py         # /trade levels — level computation, chart page and Pine script (stdlib only, read-only)
+          news_tape.py          # One-day price chart with the user's own headlines on it (spx-0dte-framework.md §5)
         references/
           index.md              # OKF bundle root (README.md is a one-line stub)
           OKF.md                # Open Knowledge Format conformance & schema
@@ -67,6 +68,7 @@ plugins/
               twitter-template.yaml
               writedown-template.md
     evals/                      # `claude plugin eval` suite: routing, pushback, gates (not in the release zip)
+docs/                           # Images and example files the root README shows (not in the release zip)
 ```
 
 ## How the skill works

@@ -3,7 +3,7 @@ type: Framework
 title: SPX 0DTE Framework — pick a structure, plan the exit, review the day
 description: "How to plan, manage and review same-day SPX options (0DTE / 末日期权): what a 245-day test supports and rejects, the pre-trade gate, the check that a scheduled event moves the index at all, structure choice by view, the exit clock, the minute-level news check, the post-mortem order, and the output card. The test found no mechanical edge in any fixed butterfly, exit rule or GEX strike."
 tags: [spx, spxw, 0dte, butterfly, expiry-day, intraday, gex, exit-rules, post-mortem]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:35:05Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:55:00Z" }
 ---
 
 # SPX 0DTE Framework
@@ -112,12 +112,14 @@ When a trade is up and the plan says sell, sell the planned part. When it is up 
 
 ## 5. Matching news to the minute
 
-Web articles rarely carry a clock time. Use a source with second-level stamps, then test each headline against one-minute bars before calling it a cause.
+Web articles rarely carry a clock time. Use the user's own time-stamped feed, then test each headline against one-minute bars before calling it a cause. The feed is the `news_source:` line in the user's `CLAUDE.md` or `AGENTS.md` (project, then `~/.claude/` or `~/.codex/`). Without that line, ask which feed they use. Do not pick a provider for them, and do not guess a minute from an article.
 
 1. Mark the turning minutes on the index first, before reading any news.
 2. Pull the **most exposed names**, not only the index: chips for an AI order, rare-earth stocks for a China trade headline, long bonds for a data print. The minute they jump is when the market knew, and it can come before the feed's own stamp.
 3. Grade each headline: **matches** (exposed names move first, then the index), **no reaction**, or **too late** (the move came first).
 4. A turn with no matching headline is reported as "no catalyst found". Do not attach the nearest headline to it.
+
+To show the result, draw it: `python3 <skill dir>/scripts/news_tape.py day.json --out day.svg` puts the headlines on the price line, highlights each reaction and shades a move with no headline. The file format is at the top of the script. It works for any ticker with one-minute bars, or with a CSV through `--bars`. Look at the rendered chart before sending it.
 
 ---
 

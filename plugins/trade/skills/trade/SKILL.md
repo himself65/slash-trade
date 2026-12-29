@@ -160,7 +160,7 @@ The command file says what to load. Open one of these outside that list only whe
 | [references/stock-evidence-framework.md](references/stock-evidence-framework.md) | A single-stock direction or structure call (Hard Rule 4) |
 | [references/gamma-framework.md](references/gamma-framework.md) | Dealer GEX, expiry pinning, gamma squeeze |
 | [references/price-action-framework.md](references/price-action-framework.md) | Reading tape, or why a headline landed the way it did |
-| [references/spx-0dte-framework.md](references/spx-0dte-framework.md) | SPX 0DTE / 末日期权: entry gate, exit clock, review after the close |
+| [references/spx-0dte-framework.md](references/spx-0dte-framework.md) | SPX 0DTE / 末日期权: entry gate, exit clock, review after the close. Also §5 for any ticker: match news to the minute and draw it on the chart |
 | [references/ict-framework.md](references/ict-framework.md) | ICT / SMC terms (扫流动性, FVG, 订单块), or where stops sit. Location and timing, never direction |
 | [references/macro-framework.md](references/macro-framework.md) | Macro regime, data prints, macro reports, 晨报 / 收盘复盘 and the other output modes |
 | [references/overnight-futures-framework.md](references/overnight-futures-framework.md) | What is driving NQ / ES / 夜盘 |

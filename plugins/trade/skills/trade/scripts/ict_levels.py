@@ -47,7 +47,7 @@ def _knowledge_dirs():
             yield pathlib.Path(m.group(1)).expanduser()
 
 
-def api_key():
+def api_key(need="futures candles; see references/commands/levels.md for the fallback"):
     """Resolution order of references/unusual-whales.md §1: env, repo-root .env (worktree-aware), knowledge dir."""
     if os.environ.get("UNUSUAL_WHALES_API_KEY"):
         return os.environ["UNUSUAL_WHALES_API_KEY"]
@@ -68,7 +68,7 @@ def api_key():
         if key:
             return key
     sys.exit("UNAVAILABLE: no UNUSUAL_WHALES_API_KEY found (env, repo .env, knowledge dir .env). "
-             "This command needs Unusual Whales futures candles; see references/commands/levels.md for the fallback.")
+             f"This command needs Unusual Whales {need}.")
 
 
 def get(path, key):
