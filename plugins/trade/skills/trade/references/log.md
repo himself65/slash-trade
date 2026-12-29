@@ -2,6 +2,10 @@
 
 OKF reserved `log.md` — chronological history of this knowledge bundle, most recent first. Append a dated entry whenever you add or materially revise a concept (see [`OKF.md`](OKF.md) conformance checklist).
 
+## 2026-12-29
+
+- **v1.3.0 · Framework.** [`spx-0dte-framework.md`](spx-0dte-framework.md): a scheduled event has to pass a history check and a pricing check before it counts as a driver. Adds a 576-session comparison: SPY moves no more after FOMC minutes than on an ordinary afternoon, while rate-decision days move about 2.5 times as much.
+
 ## 2026-12-27
 
 - **v1.2.0 · Format.** The bundle now targets OKF v0.3. `generated: { by, at }` replaces `timestamp`. Only the root [`index.md`](index.md) keeps frontmatter, and it now carries bundle metadata. Date headings in this log are plain dates. See [`OKF.md`](OKF.md).
