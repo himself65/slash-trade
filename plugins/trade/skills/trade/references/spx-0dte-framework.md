@@ -1,9 +1,9 @@
 ---
 type: Framework
 title: SPX 0DTE Framework — pick a structure, plan the exit, review the day
-description: "How to plan, manage and review same-day SPX options (0DTE / 末日期权): what a 245-day test supports and rejects, the pre-trade gate, structure choice by view, the exit clock, the minute-level news check, the post-mortem order, and the output card. The test found no mechanical edge in any fixed butterfly, exit rule or GEX strike."
+description: "How to plan, manage and review same-day SPX options (0DTE / 末日期权): what a 245-day test supports and rejects, the pre-trade gate, the check that a scheduled event moves the index at all, structure choice by view, the exit clock, the minute-level news check, the post-mortem order, and the output card. The test found no mechanical edge in any fixed butterfly, exit rule or GEX strike."
 tags: [spx, spxw, 0dte, butterfly, expiry-day, intraday, gex, exit-rules, post-mortem]
-generated: { by: "project:slash-trade", at: "2026-12-23T22:30:00Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:35:05Z" }
 ---
 
 # SPX 0DTE Framework
@@ -47,13 +47,31 @@ A quiet afternoon does not make the close safe. On the 52 days when 13:30–15:4
 
 **Limits of the test.** One year and one volatility regime. Prices are last trades, not bid and ask. SPX is derived from SPY and put-call parity, so a settlement can be off by 1 to 2 points. The intervals are wide: they rule out a large edge, not a small one. Rerun before quoting these numbers for a different year.
 
+### Scheduled events: FOMC minutes against decision days
+
+Sample: 576 sessions, 2024-09-03 to 2026-12-29, SPY five-minute bars (Unusual Whales), with release dates from the Federal Reserve calendar. Every figure is a median, and moves are absolute, measured from 14:00 ET.
+
+| From 14:00 ET | Minutes released (18 days) | Rate decision (19 days) | All other days (539) |
+|---|---|---|---|
+| Move after 30 minutes | 0.08% | 0.13% | 0.08% |
+| Move to the close | 0.14% | 0.35% | 0.14% |
+| High-low range, 14:00–15:00 | 0.29% | 0.88% | 0.24% |
+| That range ÷ the 09:30–14:00 range | 0.41× | 1.35× | 0.30× |
+
+- **FOMC minutes are close to a nonevent for the index.** The hour after the release is slightly wider than usual, and the move to the close is the same as on an ordinary day. Do not buy a straddle or a single leg because the minutes are due.
+- **A decision day is a different day.** The hour from 14:00 alone usually covers more range than the whole session before it.
+- **Limits.** Eighteen releases rule out a large usual effect, not a rare large one. The biggest move on a minutes day (2025-04-09) belonged to the tariff pause, not to the minutes.
+
 ---
 
 ## 2. Gate before any 0DTE entry
 
 Answer all six in one line each. If the reason (2) or the exit (5) is missing, the verdict is no trade. If the user has not given a risk budget, state the maximum loss per ticket and leave the count open. If only market data is missing, hold the verdict, say which number is needed, and ask once, as Data Access in [`../SKILL.md`](../SKILL.md) sets out.
 
-1. **Calendar.** Scheduled data, Fed speakers, auctions, an early close (all clock times below move with it), and whether the contract is SPXW (settles on the 16:00 close) or the monthly SPX (stops trading the day before and settles on the opening print).
+1. **Calendar.** Scheduled data, Fed speakers, auctions, an early close (all clock times below move with it), and whether the contract is SPXW (settles on the 16:00 close) or the monthly SPX (stops trading the day before and settles on the opening print). **A release on the calendar is not a driver until it is checked.** Before a scheduled event becomes the reason for a trade or a forecast:
+   - **History:** compare the move after past releases with the same clock window on ordinary days (§1). Use at least 15 releases, or say how few there are.
+   - **Pricing:** compare the implied move for that one day with the days next to it. For a later day, take the ATM straddle to that day's close and to the close before it: one-day move ≈ √(later² − earlier²).
+   - If neither stands out, list the event under Calendar only. Tie the triggers to price levels or a close, not to the release.
 2. **Reason.** Why this level, by what time. "GEX is large there" is not a reason on its own (§1).
 3. **Reach.** Distance from spot to the target against the current ATM straddle. Beyond one straddle, say so and give the odds the chain implies.
 4. **Payoff.** Cost, maximum value, both breakevens, and what settlement pays at spot, at the centre, at each wing, and one straddle either side of spot. A 20-wide butterfly bought at 4.00 has breakevens 16 points either side of the centre and is worth at most 5× its cost.
