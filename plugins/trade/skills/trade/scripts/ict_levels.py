@@ -60,14 +60,14 @@ def api_key(need="futures candles; see references/commands/levels.md for the fal
             roots.insert(0, pathlib.Path(common.stdout.strip()).parent)
     except (OSError, subprocess.SubprocessError):
         pass
-    cands = [r / ".env" for r in roots[:6]]
+    cands = [r / n for r in roots[:6] for n in (".env", ".env.local")]
     for k in _knowledge_dirs():
-        cands += [k / ".env", k.parent / ".env"]
+        cands += [d / n for d in (k, k.parent) for n in (".env", ".env.local")]
     for c in cands:
         key = _env_file_key(c)
         if key:
             return key
-    sys.exit("UNAVAILABLE: no UNUSUAL_WHALES_API_KEY found (env, repo .env, knowledge dir .env). "
+    sys.exit("UNAVAILABLE: no UNUSUAL_WHALES_API_KEY found (env, repo .env or .env.local, knowledge dir). "
              f"This command needs Unusual Whales {need}.")
 
 
@@ -81,8 +81,8 @@ def get(path, key):
     except urllib.error.HTTPError as e:
         body = e.read()[:300].decode("utf-8", "replace")
         if e.code in (401, 402, 403):
-            sys.exit(f"UNAVAILABLE: HTTP {e.code} on /api/{path.split('?')[0]} — futures data is not on this plan "
-                     f"(Advanced tier or the futures add-on). Body: {body}")
+            sys.exit(f"UNAVAILABLE: HTTP {e.code} on /api/{path.split('?')[0]} — this data is not on this plan "
+                     f"(futures candles need the Advanced tier or the futures add-on). Body: {body}")
         sys.exit(f"ERROR: HTTP {e.code} on /api/{path}: {body}")
     except urllib.error.URLError as e:
         sys.exit(f"UNAVAILABLE: no network connection to api.unusualwhales.com ({e.reason}). "

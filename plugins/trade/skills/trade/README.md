@@ -1,6 +1,6 @@
 # Trade
 
-Multi-leg options trading assistant — concrete strikes, IV-aware structures, probability-weighted scenarios. Single skill with six subcommands, modeled on the [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) pattern.
+Multi-leg options trading assistant — concrete strikes, IV-aware structures, probability-weighted scenarios. Single skill with seven subcommands, modeled on the [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) pattern.
 
 ## Commands
 
@@ -10,6 +10,7 @@ Multi-leg options trading assistant — concrete strikes, IV-aware structures, p
 /trade import <file_path | url>        # parse one PDF / screenshot / text artifact into YAML, or digest shared research
 /trade report [tickers | basket]       # today's capital-flow read
 /trade daily <ticker>                  # one-name daily read — blocks, volume, IV, GEX + max pain → named state
+/trade plans [ticker | watch]           # Saved "wait for X" plans, checked against daily closes
 /trade levels [roots]                  # ICT level map for futures (default ES NQ GC CL) — table, chart page, Pine script
 /trade analysis [ticker | situation]   # default — trade analysis flow
 /trade <natural language>              # any unrecognized first word routes to analysis
@@ -78,6 +79,7 @@ Full trigger list in the `description` field of `SKILL.md`.
 | `references/commands/report.md` | `/trade report` workflow (daily capital-flow read) |
 | `references/commands/daily.md` | `/trade daily` workflow (one-name daily state read ending in a named composite state + falsification signposts) |
 | `references/commands/levels.md` | `/trade levels` workflow (ICT level map for futures, from `scripts/ict_levels.py`) |
+| `references/commands/plans.md` | `/trade plans` workflow (saved triggers, checked by `scripts/plans.py`) |
 | `references/commands/analysis.md` | Default analysis preflight + situation → reference map |
 
 ### Lazy-loaded library

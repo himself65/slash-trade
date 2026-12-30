@@ -63,6 +63,7 @@ Every concept file carries a YAML frontmatter block. OKF v0.3 requires only `typ
 | `Data Source` | provider access contract — availability gate, auth, endpoint map, field traps | `unusual-whales.md`, `data-access.md` |
 | `Convention` | working protocol the agent must follow — collection, storage, provenance, output format | `data-collection.md`, `strategy-card.md` |
 | `Specification` | this document | `OKF.md` |
+| `Trade Plan` | a saved trigger, its invalidation and its lapse date; one file per ticker | `<knowledge>/plans/*.md` |
 | `Writedown` | user-authored note | `<knowledge>/writedowns/*.md` |
 
 The user-private substack / X artifacts are `.yaml` files. OKF v0.3 counts only `.md` files as concepts, so these are **assets** of the user's bundle; the `trade` skill still finds them by filename. To turn one into a concept, map `title` → `title`, `tags` → `tags` (as a list), `url` → `sources[].resource`, `author` or `handle` → `sources[].title`, `date` → `sources[].last_modified`, and `ingested_at` → `generated.at`. See [`commands/templates/substack-template.yaml`](commands/templates/substack-template.yaml).

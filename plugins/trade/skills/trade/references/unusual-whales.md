@@ -18,8 +18,8 @@ Check in order; first hit wins:
 
 1. **UW MCP tools present in the session** (server `https://api.unusualwhales.com/api/mcp`) → use them; they are the same data with no shell plumbing.
 2. **`$UNUSUAL_WHALES_API_KEY` in the environment** → REST (§2).
-3. **`.env` at the repo root.** A worktree has no `.env`; read the one beside the directory that `git rev-parse --path-format=absolute --git-common-dir` prints.
-4. **The personal knowledge dir's repo** — `<knowledge>/.env` or its parent repo root `<knowledge>/../.env` (the knowledge dir is resolved in the [`commands/analysis.md`](commands/analysis.md) preflight).
+3. **`.env`, then `.env.local`, at the repo root.** A worktree has no `.env`; read the one beside the directory that `git rev-parse --path-format=absolute --git-common-dir` prints.
+4. **The personal knowledge dir's repo** — `<knowledge>/.env` or its parent repo root `<knowledge>/../.env`, then `.env.local` in the same two places (the knowledge dir is resolved in the [`commands/analysis.md`](commands/analysis.md) preflight).
 5. **Nothing found → UW is unavailable.** Fall back to the TradingView MCP / reader, and state in the reply that the flow read is the TradingView proxy (unsigned volume and unusual activity). Never present a UW-only dataset (dark pool, market tide, multi-leg legs, net-premium ticks) as if it were available, and never fill the gap with an estimate.
 
 **A key that resolves but gets no HTTP response is a blocked network, not a missing key or plan.** The signs are a DNS or connection error, or a request that the host's sandbox or approval step refused. Ask for network access for that read-only GET through the host's approval step. If it is refused, treat UW as a missing source ([`../SKILL.md`](../SKILL.md) → Data Access, step 3): say the network was blocked, and name the two fixes, which are to allow network access for this session or to add the UW MCP server (§2A).
