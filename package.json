@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "slash-trade",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Personal options trading plugin marketplace for Claude Code and OpenAI Codex.",
   "scripts": {
     "bump": "ccbump --files plugins/trade/.codex-plugin/plugin.json"

@@ -95,6 +95,8 @@ Check every row that fits the question. A **Gate** is a check whose result belon
 ## Output rules (reminders)
 
 - **Order of work and reply order** are in [`../../SKILL.md`](../../SKILL.md) Response Rules. The rules there on quantifying, scenarios, derived numbers and pushback apply to every analysis.
+- **Reply language**: a bare ticker does not mean English. Settle the language first (Response Rules, "Reply language").
+- **Opening**: source line, verdict, trigger, invalidation, in that order and before any table (Response Rules, "Opening of a trade reply"). A bare ticker gets the same opening.
 - **Evidence table before structure**: one row per pillar with its date and session, the conflicts named, and the bull-conviction count scored from the table. A conclusion drawn from options flow alone is incomplete.
 - **Bull-conviction count**: show it factor by factor (each item, its score, the evidence), not only the total.
 - **P/L matrix**: the columns are spot, +10%, +20%, +35% and +50% for a bull, the same moves down for a bear, and every column is filled for every candidate. Add −20% when a candidate can lose more than its premium.
