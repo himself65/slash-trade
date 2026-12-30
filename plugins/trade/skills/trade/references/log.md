@@ -4,6 +4,7 @@ OKF reserved `log.md` — chronological history of this knowledge bundle, most r
 
 ## 2026-12-29
 
+- **v1.5.1 · Replies.** [`../SKILL.md`](../SKILL.md): a bare ticker, link or file no longer decides the reply language; the session, the user's saved preference and any pasted text do. A trade reply opens with the source line, the verdict, the trigger and the invalidation, before any table.
 - **v1.5.0 · Framework.** [`gamma-framework.md`](gamma-framework.md): a 3,939-session SPX test. Negative GEX goes with larger next-day moves in both directions, and DIX ≥ 45% adds no measurable edge in a pullback. Adds the dealer gamma sign in a squeeze.
 - **v1.5.0 · Block reading.** [Pitfall 32](pitfalls/32-multi-leg-share-before-block-direction.md) and [`commands/daily.md`](commands/daily.md): next-day open interest proves a block was opened, not its direction, so look for the matching leg. A price holding at a dark-pool print does not identify the buyer.
 - **v1.4.0 · Script.** `scripts/news_tape.py` draws one trading day with the headlines on the price line, for any ticker. Headlines come from the user's own feed, set with a `news_source:` line that `/trade setup` asks for (`/trade setup news` for that step alone). [`spx-0dte-framework.md`](spx-0dte-framework.md) §5 uses it.

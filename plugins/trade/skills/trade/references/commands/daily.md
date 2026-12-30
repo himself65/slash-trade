@@ -272,7 +272,7 @@ This is the part that makes tomorrow's `daily` cheap to run: it tells the next s
 
 ## Output shape
 
-Match the language of the user's message. Keep it scannable:
+Reply in the user's language; for a bare ticker, [`../../SKILL.md`](../../SKILL.md) → Response Rules, "Reply language", says which one that is. Keep it scannable:
 
 0. **Source line**: each number's source and the session it reflects. See [`../../SKILL.md`](../../SKILL.md) → Data Access → "Source first, and ask when a source is missing". If a source is down, use and name the documented fallback, or name the gap here, run every step that does not need it, and ask about it at the end of the reply.
 1. **One-line answer to the literal question asked** (今天有没有大单 → yes/no, before any table)

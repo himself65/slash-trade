@@ -38,7 +38,7 @@ Do not render a card for:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `lang` | `"zh"` \| `"en"` | UI label language. Mirror the language of the user's message. Options terms (strategy names, `call wall`, `BE`) stay English in both. |
+| `lang` | `"zh"` \| `"en"` | UI label language. Use the language of the reply. Options terms (strategy names, `call wall`, `BE`) stay English in both. |
 | `ticker` | string | Underlying symbol. |
 | `structure` | string | Structure name in English, with the expiry, e.g. `Jan-15-27 175/210 bull call spread`. |
 | `source` | string | The source line in short form: provider, data time and session, and the pricing basis. For example `UW chain + GEX · 11/4 close 178.48 · mark = UW theo (no NBBO) · fees included`. |
