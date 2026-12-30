@@ -3,7 +3,7 @@ type: Command Reference
 title: "/trade daily <TICKER>"
 description: The repeatable one-name daily read — tape, activity gate, block (大单) filtering, dark-pool baseline, IV term structure, dealer GEX + max pain, sector cross-check — ending in a named composite state and explicit falsification signposts. Read-only, not investment advice.
 tags: [command, daily, block-flow, 大单, volume, max-pain, gex, iv-term-structure, dark-pool, opex, routine]
-generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:05:00Z" }
 ---
 
 # /trade daily &lt;TICKER&gt;
@@ -132,6 +132,7 @@ Collapse prints that share **exchange + trade type + a few minutes** into a **si
 - `open_interest == 0` on the contract → unambiguously **new**
 - otherwise resolve with `/api/market/oi-change?date=<today>` or `/api/stock/{t}/option-contracts?date=<today>`
 - **`date=` is required** — both endpoints default to the **prior** clearing day
+- **retained OI proves opening, not direction**: look for a near-equal ΔOI at another strike or expiry in the same `oi-change` pull. A match means a spread, so go back to Rung 1 and price the package
 - pre-clearing bound: `ΔOI ≥ volume − 2 × prior_OI`. When that floor is positive, the build is **forced open** and you can say so before the clearing data lands.
 - **exception:** the bound assumes contracts survive to clearing. Deep-ITM puts bought and exercised the same night ([pitfall 42](../pitfalls/42-deep-itm-floor-puts-are-exercise-arbitrage.md)) leave open interest unchanged at any volume, so check delta and extrinsic value before calling a build forced open.
 
@@ -180,6 +181,8 @@ When blocks cluster at a price, **check whether that price was simply where the 
 
 - prints inside the then-current NBBO, tracking price through the day → **no level was chosen**; the cluster is an artifact of when you sampled
 - prints at a **round number**, **away from** the then-current NBBO, concentrated in a short window → that *is* a negotiated level, and now it is worth explaining
+
+**A hold or a break afterwards does not identify the buyer.** "It held above the block, so that was accumulation; it broke, so that was distribution" explains every outcome and predicts none. Use a large print as a price to watch, and say its side is unknown.
 
 Also check `trf_executed_at` vs `executed_at` before calling a print off-market — a late report is not an off-market trade.
 

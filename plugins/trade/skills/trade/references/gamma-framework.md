@@ -3,7 +3,7 @@ type: Framework
 title: Gamma + Options Structure Framework
 description: Multi-factor confluence stack (dealer GEX, walls, IV term, flow, tape) that outputs price probability + levels to size/structure trades, not call direction.
 tags: [dealer-gamma, gex, options-structure, iv-term-structure, options-flow, confluence]
-generated: { by: "project:slash-trade", at: "2026-12-23T18:00:00Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:05:00Z" }
 ---
 
 # Gamma + Options Structure Framework
@@ -28,6 +28,37 @@ Multi-factor confluence framework using dealer gamma, options chain structure, I
 | **Unusual flow (sweeps, blocks)** | LOW-MED | Need confluence; single flow is noise unless multi-strike same-direction |
 | **Max pain** | LOW | Statistically weak; only weak edge in long-gamma + no-catalyst windows |
 | **P/C ratio** | LOW | Hedging and directional flow blended; too coarse |
+| **DIX (dark pool index)** | LOW | No added edge as a pullback buy signal in the test below |
+
+---
+
+## Tested on the index: GEX sign and DIX
+
+Daily SPX close, GEX and DIX from the [SqueezeMetrics public file](https://squeezemetrics.com/monitor/static/DIX.csv), 2011-05-02 → 2026-12-29 (3,939 sessions). Index only: nothing here was tested on single names.
+
+**GEX sign gives the size of the next move, not its direction.**
+
+| Next session | GEX < 0 (353 days) | GEX ≥ 0 (3,585 days) |
+|---|---|---|
+| Mean absolute move | 1.55% | 0.64% |
+| Up more than 1% | 31% | 11% |
+| Down more than 1% | 25% | 10% |
+
+- Part of the gap is volatility clustering, because negative GEX shows up mostly when the market is already volatile. Among the most volatile fifth of days (trailing 10-day realized), the gap narrows to 1.84% vs 1.06%.
+- Use a negative reading to widen the expected range, cut size and move short strikes out. Never use it as a reason to be short or long.
+
+**DIX ≥ 45% in a pullback adds nothing measurable.** The popular claim is that a high reading while the index falls shows institutions buying. Entries with SPX at least 5% below its 252-day high, 42 sessions forward, non-overlapping:
+
+| | Entries | Higher after 42 sessions | Mean |
+|---|---|---|---|
+| DIX ≥ 45% | 29 | 76% | +4.1% |
+| DIX < 45% | 39 | 74% | +3.8% |
+
+- The pullback did the work, not DIX. A relative threshold (top 20% or top 10% of the trailing year) did not beat the lower readings on mean return either.
+- 45% is not an extreme: 96% of 2023 sessions and 53% of 2026 sessions were above it.
+- The samples are small, so this shows no evidence of an edge. It does not prove there is none. When a user brings a DIX signal, give these numbers and leave it out of the conviction count.
+
+**Getting the sign right in a squeeze.** Dealers buy into a rally when they are **short** gamma, usually because customers bought the calls. "Positive gamma forced dealers to buy" is backwards: dealers long gamma sell rallies. Public GEX infers the dealer's side from assumptions, so a positive reading during a violent squeeze is a reason to doubt the estimate.
 
 ---
 
@@ -146,7 +177,7 @@ Treat public GEX as reasonable approximation, not precision tool. Confluence wit
 
 ## Anti-Patterns (Don't Do This)
 
-- **Single-signal trades**: "GEX flipped negative, buy" — needs Layer 1 (regime) + Layer 5 (tape) confluence
+- **Single-signal trades**: "GEX flipped negative, buy" or "DIX is above 45%, buy" — needs Layer 1 (regime) + Layer 5 (tape) confluence
 - **Max-pain pinning bets** outside the narrow conditions above
 - **Retail-psychology explanations** for moves the framework can't explain (see pitfall 17)
 - **Catalyst-window gamma plays** — IV crush + fundamental shift dominate; gamma noise overwhelms

@@ -5,7 +5,7 @@ description: Ranking options blocks by premium without filtering spread legs and
 severity: HIGH
 appliesTo: flow-analysis, block-flow, options-flow, earnings, parent-order, report
 tags: [multi-leg, spread-legs, block-flow, options-flow, aggressor-side, buy-write, false-signal, 大单]
-generated: { by: "project:slash-trade", at: "2026-12-23T20:00:00Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:05:00Z" }
 ---
 
 ## Check the multi-leg share before reading direction off an options block
@@ -41,6 +41,7 @@ After filtering, only **three** signals survived — and all three were multi-da
 5. **Require multi-day, direction-consistent persistence** after filtering (parent-order framework, caveat 1). A single outright print, however large, is still pitfall 2.
 6. **Aggressor side ≠ position side.** Bid-side = seller-initiated, not "bearish"; passive institutional accumulation prints as selling and *understates* real buying.
 7. **Say what you filtered.** If the feed truncates (Unusual Whales `flow-alerts` caps at `limit`, and a busy session hits it), your counts and premium sums are bounded — take direction from the complete aggregate (`options-volume`, `oi-change`) and flag the truncation.
+8. **Next-day open interest does not clear a spread.** Rising OI proves the contracts were opened. It does not show the direction, because both legs of a new vertical add OI. Example with made-up numbers: 20,000 calls print on the ask at one strike and OI rises by 19,000 the next day, which looks like a pure bullish bet. A higher strike in the same expiry printed 20,000 on the bid and its OI also rose by 19,000, so the trade is a call spread with capped upside. Before reading a retained block, sort that session's `oi-change` rows and look for a near-equal ΔOI at another strike or expiry.
 
 **Cross-references**:
 - Pitfall 2 — a single large options trade isn't smart money (this rule is the stricter, mechanical precondition)
