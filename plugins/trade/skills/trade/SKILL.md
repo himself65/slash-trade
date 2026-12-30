@@ -6,10 +6,10 @@ description: >
   `/trade setup` scaffolds a knowledge dir; `/trade import [file]`
   parses a raw file (PDF/image) into YAML; `/trade report [tickers]`
   reads today's 资金流向 (散户/大单/机构, options + dark pool);
-  `/trade daily <ticker>` is the one-name 看盘 read — 大单 block
-  filtering, volume vs own average, IV term/IVR, dealer GEX +
-  max pain, dark-pool baseline; `/trade levels [roots]` draws
-  ICT 点位 for futures (ES/NQ/GC/CL);
+  `/trade daily <ticker>` is the one-name 看盘 read — 大单,
+  volume, IV term/IVR, GEX + max pain, dark pool;
+  `/trade levels [roots]` draws ICT 点位 for futures;
+  `/trade plans` checks saved triggers (触发了吗, 我在等什么);
   `/trade analysis` (or any unknown first word) runs the default
   flow. For any single-stock question (股价预期 / 目标价 / 策略, a
   filing like S-1 / 10-K), earnings plays, 今天有没有大单 / 成交量 /
@@ -113,6 +113,8 @@ Leave out a part that does not apply. Do not name a proposed structure here: it 
 
 **Multiple scenarios**: a forecast gives base/bull/bear with probabilities, not a single prediction.
 
+**Save the wait.** When an `analysis` ends in "wait", save the trigger as a plan, and check an existing plan before a new read of the same name. [references/commands/plans.md](references/commands/plans.md) says when and how.
+
 **Strategy card**: when a reply recommends a concrete structure (legs with strikes and an expiry), render the interactive card from [references/strategy-card.md](references/strategy-card.md) next to the text: a payoff chart, days and IV sliders, the expiry scenario row and the signals. Use it only in hosts with an inline widget tool. Elsewhere, skip it and keep the markdown tables. Never render it for lookups or for "no trade" verdicts. The card's numbers come from the same legs as the text, so the two must agree.
 
 ## Core Principles
@@ -144,12 +146,13 @@ Commands are written here in the Claude Code form, `/trade <command>`. Under Cod
 | `report [tickers | basket]` | Today's capital-flow / 资金流向 read (散户 / 大单 / 机构 proxied from options premium-flow) across one or more names, as a comparison table + cross-section synthesis | [references/commands/report.md](references/commands/report.md) |
 | `daily <ticker>` | The repeatable one-name daily 看盘 read — tape, activity gate, 大单 block filter ladder, dark-pool baseline, IV term structure / percentile, dealer GEX + max pain, sector cross-check → a **named composite state** + falsification signposts | [references/commands/daily.md](references/commands/daily.md) |
 | `levels [roots]` | Draw the current ICT level map for futures (default `ES NQ GC CL`): liquidity pools with raid status, session highs / lows, opens, unfilled FVGs, dealing range — a table, a chart page and a TradingView Pine script, from a bundled script | [references/commands/levels.md](references/commands/levels.md) |
+| `plans [ticker | watch | drop <ticker>]` | Check the saved "wait for X" plans against daily closes: what triggered, what failed, what lapsed, and how far the rest are | [references/commands/plans.md](references/commands/plans.md) |
 | `analysis [ticker | situation]` | Default trade analysis flow — preflight (knowledge dir, vega sanity, market data), then situation-specific loads | [references/commands/analysis.md](references/commands/analysis.md) |
 
 ### Routing rules
 
 1. **No argument** → render the commands table above as the user-facing menu and ask what they'd like to do.
-2. **First word matches `setup`, `import`, `report`, `daily`, `levels`, or `analysis`** → load the matching reference file and follow its instructions. Everything after the command name is the argument (file path, ticker(s), basket, situation, etc.).
+2. **First word matches `setup`, `import`, `report`, `daily`, `levels`, `plans`, or `analysis`** → load the matching reference file and follow its instructions. Everything after the command name is the argument (file path, ticker(s), basket, situation, etc.).
 3. **First word doesn't match** → default to `analysis`. Load [references/commands/analysis.md](references/commands/analysis.md) and treat the full input as the analysis target. This is the common case for natural language ("analyze NVDA", "structure for TSLA earnings", "sell put on APP", a single ticker, etc.).
 
 Once a request is routed, read that command's reference file before answering, even when the question looks answerable from a case study, an attached document, or the context above, and even when no market-data source is connected. The command file holds the preflight the answer depends on: which knowledge-dir notes to load, the vega sanity check, and how to report a missing data source. An answer given without it skips those steps without saying so. Only the no-argument menu (rule 1) answers without reading a command file.
@@ -158,11 +161,13 @@ Once a request is routed, read that command's reference file before answering, e
 
 > **Levels exception (route to `levels`, not `analysis`):** a request to **draw or list price levels for futures** — ES / NQ / GC / CL 点位、画一下 ICT 点位、关键位、"where are the stops", "key levels for NQ" — runs [`levels`](references/commands/levels.md). It is a map, not a decision; what is driving the tape is the overnight-futures read in `analysis`.
 
+> **Plans exception (route to `plans`, not `analysis`):** a question about the saved plans as a set (哪些触发了, 我在等什么, 盯的票怎么样了, "any triggers hit?") runs [`plans`](references/commands/plans.md). A question about **one** name stays with its own route, which checks that name's plan first.
+
 > **Capital-flow exception (route to `report`, not `analysis`):** if the request is for **today's money flow across several names or a basket** — 资金流向 / 流入流出 / 净流入·净流出 / 散户·大单·机构 / capital flow / "who's buying or selling" — treat it as a [`report`](references/commands/report.md) request even when the first word isn't `report`. For a **single** name prefer [`daily`](references/commands/daily.md), which covers the same flow plus volatility, positioning and levels.
 
 > **Ingestion exception (don't mis-route to `analysis`):** if the input is an external **link / article / pasted research** the user wants you to read, study, digest, or save to the knowledge base (rather than analyze a live trade), treat it as an **ingestion** request — follow [references/commands/import.md](references/commands/import.md) and write the result to the **user's personal knowledge dir** (a writedown, or YAML for a raw artifact), **never** `references/`. See the destination rule under "Knowledge Architecture."
 
-**Scope.** User Profile, Data Access, the reply language, the source line, the lookup rule, the pushback rule and Core Principle 8 apply to every command. The Hard Rules, Structure Selection, and the other Core Principles and Response Rules apply whenever a reply predicts a direction or an IV move, or recommends a structure, whichever command it started in. One part of Hard Rule 4 applies everywhere: a news or sentiment reading older than the current session carries its date. Same-day index options (SPX, SPY, QQQ) are the one exception: [references/spx-0dte-framework.md](references/spx-0dte-framework.md) §2 and §7 replace Hard Rules 2–4 and the IV Rank check there, except the rule that old news carries its date. Defined risk still holds. Forecasts and structures are the job of `analysis`. `daily`, `report`, `levels`, `import` and `setup` produce the output their own file defines, and do not add a recommended structure, scenario probabilities or a five-pillar table. A macro output mode keeps its own order after the source line. When a read turns into a trade decision, switch to `analysis`.
+**Scope.** User Profile, Data Access, the reply language, the source line, the lookup rule, the pushback rule and Core Principle 8 apply to every command. The Hard Rules, Structure Selection, and the other Core Principles and Response Rules apply whenever a reply predicts a direction or an IV move, or recommends a structure, whichever command it started in. One part of Hard Rule 4 applies everywhere: a news or sentiment reading older than the current session carries its date. Same-day index options (SPX, SPY, QQQ) are the one exception: [references/spx-0dte-framework.md](references/spx-0dte-framework.md) §2 and §7 replace Hard Rules 2–4 and the IV Rank check there, except the rule that old news carries its date. Defined risk still holds. Forecasts and structures are the job of `analysis`. `daily`, `report`, `levels`, `plans`, `import` and `setup` produce the output their own file defines, and do not add a recommended structure, scenario probabilities or a five-pillar table. A macro output mode keeps its own order after the source line. When a read turns into a trade decision, switch to `analysis`.
 
 **Precedence.** What the user explicitly asks for in this conversation (format, length, language, scope, a data source they pick, a structure they want priced) outranks this skill's defaults, so do it without asking for confirmation. The gates still run and are reported: if the user names a structure that a gate rejects, price it as asked, and put next to it the conviction count, the matrix result (for a same-day index option, the §2 answers instead) and the structure you would use instead. A request to change your recommendation because of a claim is a pushback, so check the claim first. If two skill files disagree, the Hard Rules win, then a **Gate** in the command file, then the more specific file.
 

@@ -59,6 +59,7 @@ The curated, shared knowledge bundle behind the `trade` skill. It is an **[Open 
 | [`commands/report.md`](commands/report.md) | `/trade report` | Daily capital-flow / 资金流向 read (散户 / 大单 / 机构 proxied from options premium-flow). |
 | [`commands/daily.md`](commands/daily.md) | `/trade daily` | One-name daily 看盘 read — tape, activity gate, block (大单) filter ladder, dark-pool baseline, IV term/percentile, dealer GEX + max pain → a named composite state + falsification signposts. |
 | [`commands/levels.md`](commands/levels.md) | `/trade levels` | Current ICT level map for futures (default ES, NQ, GC, CL) — pools with raid status, session highs / lows, opens, unfilled FVGs, dealing range — as a table, a chart page and a Pine script, computed by [`../scripts/ict_levels.py`](../scripts/ict_levels.py). |
+| [`commands/plans.md`](commands/plans.md) | `/trade plans` | Saved triggers behind a "wait" verdict — save, check against daily closes, watch. |
 | [`commands/analysis.md`](commands/analysis.md) | `/trade analysis` | Default analysis flow — preflight + situation → reference map. |
 
 ## User-private knowledge bundle

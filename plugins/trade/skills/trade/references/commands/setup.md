@@ -44,6 +44,8 @@ Accept either:
   writedowns/
     .gitkeep
     _template.md                # Markdown template — user authors directly
+  plans/
+    .gitkeep                    # One file per ticker, written by the `analysis` flow (see plans.md)
   corpora/
     .gitkeep                    # Durable home for crawled / scraped corpora
 ```

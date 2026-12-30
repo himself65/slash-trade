@@ -36,6 +36,7 @@ Writedowns are your own notes (trade journal, thesis docs, channel-check summari
 |---|---|---|
 | `substack/` | Parsed substack posts | `.yaml` |
 | `twitter/` | Parsed X / twitter posts and threads | `.yaml` |
+| `plans/` | One open plan per ticker: trigger, invalidation, lapse date. Written by the `trade` skill when a read ends in "wait"; check them with `/trade plans` | `.md` |
 | `writedowns/` | Your own notes and research digests | `.md` |
 | `corpora/` | Source files and anything collected (crawls, scrapes, bulk pulls) — one directory per corpus with a `MANIFEST.md`; never auto-loaded | mixed |
 
@@ -45,6 +46,7 @@ Writedowns are your own notes (trade journal, thesis docs, channel-check summari
 |---|---|---|
 | `substack/` | `<author-slug>-<short-title-slug>.yaml` | `anonresearch-nvda-thesis.yaml` |
 | `twitter/` | `<handle>-<topic-or-date>.yaml` | `unusual_whales-nvda-gex-pin.yaml` |
+| `plans/` | `<TICKER>.md` | `NVDA.md` |
 | `writedowns/` | `YYYY-MM-DD-<topic>.md` | `2026-05-15-cbrs-leg-management.md` |
 
 Slugs are kebab-case, lowercase, ASCII only. If a document is ticker-specific, include the **ticker in lowercase** somewhere in the filename so the model can match on it.

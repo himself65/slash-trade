@@ -1,6 +1,6 @@
 {
   "name": "trade",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Options trading knowledge — pitfalls, case studies, structure-to-regime matching.",
   "author": {
     "name": "himself65"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Trade",
     "shortDescription": "Options trading knowledge — pitfalls, case studies, structure-to-regime matching",
-    "longDescription": "Multi-leg options trading assistant for US equities: concrete strikes, IV-aware structures and probability-weighted scenarios, backed by a curated library of trading pitfalls, case studies and frameworks. One skill with setup, import, report, daily, levels and analysis subcommands.",
+    "longDescription": "Multi-leg options trading assistant for US equities: concrete strikes, IV-aware structures and probability-weighted scenarios, backed by a curated library of trading pitfalls, case studies and frameworks. One skill with setup, import, report, daily, levels, plans and analysis subcommands.",
     "developerName": "himself65",
     "category": "Finance",
     "capabilities": [

@@ -4,14 +4,15 @@ This file provides guidance to coding agents (Claude Code, OpenAI Codex, and any
 
 ## Project overview
 
-Personal options trading plugin marketplace for Claude Code and OpenAI Codex. Contains one plugin (`trade`) with a **single skill (`trade`) that exposes six subcommands** via the impeccable-style routing pattern:
+Personal options trading plugin marketplace for Claude Code and OpenAI Codex. Contains one plugin (`trade`) with a **single skill (`trade`) that exposes seven subcommands** via the impeccable-style routing pattern:
 
 - `/trade setup` — asks the user where to scaffold a personal knowledge directory (default `./knowledge/`) and creates the substack / twitter / writedowns layout with templates, then asks for the user's own news source (`/trade setup news` runs that step alone)
 - `/trade import <file_path>` — parses one raw artifact (PDF, screenshot, text) into structured YAML inside the knowledge directory
 - `/trade report [tickers | basket]` — today's capital-flow / 资金流向 read across one or more names (散户 / 大单 / 机构 from options premium-flow + dark pool)
 - `/trade daily <ticker>` — the repeatable one-name daily 看盘 read: tape → activity gate → 大单 block filter ladder → dark-pool baseline → IV term/percentile → dealer GEX + max pain → sector → a **named composite state** + falsification signposts. Routes here for "今天有没有大单 / 成交量怎么样 / IV 拉升了吗 / max pain 在哪 / 现在呢"
 - `/trade levels [roots]` — draws the current ICT level map for futures (default `ES NQ GC CL`): liquidity pools with raid status, session highs / lows, opens, unfilled FVGs, dealing range. A bundled script (`scripts/ict_levels.py`) computes it from Unusual Whales futures candles and writes a chart page and a TradingView Pine script. Routes here for "NQ 点位 / 画一下 ICT 点位 / key levels"
-- `/trade analysis [ticker | situation]` — default trade analysis flow. Triggered explicitly, or whenever the first argument doesn't match `setup` / `import` / `report` / `daily` / `levels` (so natural-language invocations like "analyze NVDA" route here)
+- `/trade plans [ticker | watch | drop <ticker>]` — checks the saved "wait for X" plans (`<knowledge>/plans/<TICKER>.md`, written by the `analysis` flow) against completed daily closes with `scripts/plans.py`. Routes here for "哪些触发了 / 我在等什么"
+- `/trade analysis [ticker | situation]` — default trade analysis flow. Triggered explicitly, or whenever the first argument doesn't match `setup` / `import` / `report` / `daily` / `levels` / `plans` (so natural-language invocations like "analyze NVDA" route here)
 
 ## Repository structure
 
@@ -33,6 +34,7 @@ plugins/
         README.md
         scripts/
           ict_levels.py         # /trade levels — level computation, chart page and Pine script (stdlib only, read-only)
+          plans.py              # /trade plans — tests saved triggers against daily closes (stdlib only; --write edits plan files)
           news_tape.py          # One-day price chart with the user's own headlines on it (spx-0dte-framework.md §5)
         references/
           index.md              # OKF bundle root (README.md is a one-line stub)
@@ -60,6 +62,7 @@ plugins/
             report.md           # /trade report workflow (multi-name capital-flow read)
             daily.md            # /trade daily workflow (one-name daily state read)
             levels.md           # /trade levels workflow (ICT level map for futures)
+            plans.md            # /trade plans workflow (save, check and watch triggers)
             analysis.md         # default analysis preflight + situation→reference map
             templates/          # Files copied into the user's knowledge dir by /trade setup
               knowledge-index.md
@@ -67,6 +70,7 @@ plugins/
               substack-template.yaml
               twitter-template.yaml
               writedown-template.md
+              plan-template.md  # Copied by `analysis` when it saves a plan, not by setup
     evals/                      # `claude plugin eval` suite: routing, pushback, gates (not in the release zip)
 docs/                           # Images and example files the root README shows (not in the release zip)
 ```
@@ -84,9 +88,9 @@ The `references/` tree is an **Open Knowledge Format (OKF) v0.3** bundle: every 
 ### Routing rules (from SKILL.md)
 
 1. No argument → render the Commands table as a menu.
-2. First word matches `setup`, `import`, `report`, `daily`, `levels`, or `analysis` → load the matching `references/commands/<name>.md` and follow it.
+2. First word matches `setup`, `import`, `report`, `daily`, `levels`, `plans`, or `analysis` → load the matching `references/commands/<name>.md` and follow it.
 3. First word doesn't match → default to `analysis`; load `references/commands/analysis.md` and treat the full input as the analysis target.
-4. Three narrowing exceptions override rule 3: a **single-name "what is it doing today"** question routes to `daily`; a **multi-name money-flow sweep** routes to `report`; a request to **draw or list futures price levels** routes to `levels`.
+4. Four narrowing exceptions override rule 3: a **single-name "what is it doing today"** question routes to `daily`; a **multi-name money-flow sweep** routes to `report`; a request to **draw or list futures price levels** routes to `levels`; a question about **the saved plans as a set** routes to `plans`.
 
 ### SKILL.md frontmatter
 
@@ -115,7 +119,7 @@ Version lives in `plugins/trade/plugin.json`, not in SKILL.md frontmatter.
 
 ### User-private knowledge (lives in a user-chosen directory, default `./knowledge/`, never committed back to this repo)
 
-- Set up by running `/trade setup` — asks for the target path, then scaffolds `<knowledge>/{substack,twitter,writedowns,corpora}/` with templates plus an `index.md` (OKF index, with a `README.md` stub). The user dir is itself an OKF bundle.
+- Set up by running `/trade setup` — asks for the target path, then scaffolds `<knowledge>/{substack,twitter,writedowns,plans,corpora}/` with templates plus an `index.md` (OKF index, with a `README.md` stub). The user dir is itself an OKF bundle.
 - `/trade import <file_path>` parses a source artifact (PDF / screenshot / text) into structured YAML in `substack/` or `twitter/` and keeps a copy of the source in a corpus (L3 — `corpora/` or `$TRADE_CORPUS_DIR`). There are no `raw/` folders inside the knowledge dir; setup offers to move any it finds to a corpus.
 - `writedowns/` holds user-authored markdown notes (no parsing needed) **and digests of shared external research** — when the user hands over a macro/brokerage report, article, or link to study or save to the knowledge base, `/trade import <file_path | url>` reads & synthesizes it into a `writedowns/YYYY-MM-DD-<topic>.md` digest (source attribution + not-verified caveat + bear case), in the user's language. See `references/commands/import.md`.
 - The `analysis` flow auto-loads matching `.yaml` / `.md` files when relevant to the current trade question (it skips `corpora/`, which is queried on demand, and any `*/raw/` folder).
